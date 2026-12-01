@@ -2,9 +2,15 @@
 
 **Effect-free runtime utilities for classification and enrichment pipelines.**
 
-ESM-only, Node >=20. Shared error and outcome vocabulary, bounded Promise concurrency,
+ESM and CommonJS, Node >=20. Shared error and outcome vocabulary, bounded Promise concurrency,
 circuit breaking, cancellable cache contracts, bounded response reading, and provider
 observation. No runtime or peer dependencies.
+
+On Node.js 20.19+ / 22.12+, `require()` loads the same ESM module instance as `import`, so
+error classes such as `RequestSlotTimeoutError`, `RequestSlotRejectedError` and `CircuitOpenError`
+pass `instanceof` checks across both. On older Node.js versions, a process that loads this
+package through both `import` and `require()` gets two copies of each class; use one module
+format per process there.
 
 ## Install
 

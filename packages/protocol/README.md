@@ -45,7 +45,7 @@ bun install viem @0xintuition/protocol
 
 **Peer Dependencies:** `viem ^2.0.0`. Release smoke tests install `viem@2.31.4`.
 
-Runtime: ESM-only. This package does not publish CommonJS `require` entrypoints.
+Runtime: ESM and CommonJS. `import` works on Node.js 20+. `require()` works on Node.js 20+, and on Node.js 20.19+ / 22.12+ it loads the same ESM module instance.
 
 Published builds ship from `dist/`. `@0xintuition/protocol` owns the core protocol surface only: MultiVault, Trust, TrustBonding, WrappedTrust, emissions controllers, events, networks, and core deployment helpers. Router, bridge, and meta-bridge helpers live in `@0xintuition/periphery`.
 

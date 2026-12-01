@@ -18,7 +18,7 @@ Deterministic, plugin-first atom classification engine with explicit runtime mod
 bun add @0xintuition/atom-classification
 ```
 
-The package exports compiled ESM and TypeScript declarations. Use Node.js 20+
+The package exports compiled ESM and CommonJS builds and TypeScript declarations. Use Node.js 20+
 or Bun for server execution; client engines can run in browsers with compatible
 plugins. Network providers require a Fetch API implementation. Creating an engine
 does not enable plugins automatically: pass your chosen plugin factories or

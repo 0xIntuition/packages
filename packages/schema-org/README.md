@@ -2,7 +2,7 @@
 
 Pinned schema.org type and property vocabulary for Intuition packages.
 
-Runtime: ESM-only. This package does not publish CommonJS `require` entrypoints.
+Runtime: ESM and CommonJS. `import` works on Node.js 20+. `require()` works on Node.js 20+, and on Node.js 20.19+ / 22.12+ it loads the same ESM module instance.
 
 ## Included
 

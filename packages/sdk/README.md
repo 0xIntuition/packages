@@ -41,7 +41,7 @@ bun add @0xintuition/sdk viem
 
 `viem` is a peer dependency (`^2.0.0`). Release smoke tests install `viem@2.31.4`.
 
-Runtime: ESM-only. This package does not publish CommonJS `require` entrypoints.
+Runtime: ESM and CommonJS. `import` works on Node.js 20+. `require()` works on Node.js 20+, and on Node.js 20.19+ / 22.12+ it loads the same ESM module instance.
 
 ## Supported Runtimes
 

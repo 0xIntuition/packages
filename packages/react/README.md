@@ -1,7 +1,8 @@
 # @0xintuition/react
 
 React hooks for Intuition protocol reads, writes, and transaction lifecycle state.
-ESM-only; use `import`.
+ESM and CommonJS. `require()` needs Node.js 20.19+ / 22.12+, because the `wagmi`
+peer dependency is ESM-only; `import` works on Node.js 20+.
 
 ## Install
 
