@@ -4,7 +4,13 @@
 	"tasks": {
 		"build": {
 			"dependsOn": ["^build"],
-			"inputs": ["$TURBO_DEFAULT$"],
+			"inputs": [
+				"$TURBO_DEFAULT$",
+				"$TURBO_ROOT$/scripts/build-package.mjs",
+				"$TURBO_ROOT$/scripts/check-package-exports.mjs",
+				"$TURBO_ROOT$/scripts/package-registry.mjs",
+				"$TURBO_ROOT$/scripts/generate-predicate-standalone-modules.mjs"
+			],
 			"outputs": ["dist/**"]
 		},
 		"typecheck": {
