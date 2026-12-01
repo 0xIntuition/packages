@@ -4,34 +4,116 @@
 	"type": "module",
 	"exports": {
 		".": {
-			"types": "./dist/index.d.ts",
-			"import": "./dist/index.js"
+			"module-sync": {
+				"types": "./dist/index.d.ts",
+				"default": "./dist/index.js"
+			},
+			"import": {
+				"types": "./dist/index.d.ts",
+				"default": "./dist/index.js"
+			},
+			"require": {
+				"types": "./dist/index.d.cts",
+				"default": "./dist/index.cjs"
+			}
 		},
 		"./presets": {
-			"types": "./dist/presets.d.ts",
-			"import": "./dist/presets.js"
+			"module-sync": {
+				"types": "./dist/presets.d.ts",
+				"default": "./dist/presets.js"
+			},
+			"import": {
+				"types": "./dist/presets.d.ts",
+				"default": "./dist/presets.js"
+			},
+			"require": {
+				"types": "./dist/presets.d.cts",
+				"default": "./dist/presets.cjs"
+			}
 		},
 		"./fingerprint": {
-			"types": "./dist/fingerprint.d.ts",
-			"import": "./dist/fingerprint.js"
+			"module-sync": {
+				"types": "./dist/fingerprint.d.ts",
+				"default": "./dist/fingerprint.js"
+			},
+			"import": {
+				"types": "./dist/fingerprint.d.ts",
+				"default": "./dist/fingerprint.js"
+			},
+			"require": {
+				"types": "./dist/fingerprint.d.cts",
+				"default": "./dist/fingerprint.cjs"
+			}
 		},
 		"./consumers": {
-			"types": "./dist/consumers.d.ts",
-			"import": "./dist/consumers.js"
+			"module-sync": {
+				"types": "./dist/consumers.d.ts",
+				"default": "./dist/consumers.js"
+			},
+			"import": {
+				"types": "./dist/consumers.d.ts",
+				"default": "./dist/consumers.js"
+			},
+			"require": {
+				"types": "./dist/consumers.d.cts",
+				"default": "./dist/consumers.cjs"
+			}
 		},
 		"./config": {
-			"types": "./dist/config.d.ts",
-			"import": "./dist/config.js"
+			"module-sync": {
+				"types": "./dist/config.d.ts",
+				"default": "./dist/config.js"
+			},
+			"import": {
+				"types": "./dist/config.d.ts",
+				"default": "./dist/config.js"
+			},
+			"require": {
+				"types": "./dist/config.d.cts",
+				"default": "./dist/config.cjs"
+			}
 		},
 		"./adapters/upstash": {
-			"types": "./dist/adapters/upstash.d.ts",
-			"import": "./dist/adapters/upstash.js"
+			"module-sync": {
+				"types": "./dist/adapters/upstash.d.ts",
+				"default": "./dist/adapters/upstash.js"
+			},
+			"import": {
+				"types": "./dist/adapters/upstash.d.ts",
+				"default": "./dist/adapters/upstash.js"
+			},
+			"require": {
+				"types": "./dist/adapters/upstash.d.cts",
+				"default": "./dist/adapters/upstash.cjs"
+			}
 		},
 		"./package.json": "./package.json"
 	},
+	"typesVersions": {
+		"*": {
+			"package.json": [
+				"package.json"
+			],
+			"presets": [
+				"dist/presets.d.cts"
+			],
+			"fingerprint": [
+				"dist/fingerprint.d.cts"
+			],
+			"consumers": [
+				"dist/consumers.d.cts"
+			],
+			"config": [
+				"dist/config.d.cts"
+			],
+			"adapters/upstash": [
+				"dist/adapters/upstash.d.cts"
+			]
+		}
+	},
 	"license": "MIT",
 	"scripts": {
-		"build": "node ../../scripts/clean-dist.mjs && tsc -p tsconfig.build.json && node ../../scripts/normalize-dist-imports.mjs",
+		"build": "node ../../scripts/build-package.mjs",
 		"clean": "git clean -xdf .cache .turbo dist node_modules",
 		"dev": "tsc --watch",
 		"typecheck": "tsc --noEmit -p tsconfig.typecheck.json",
@@ -60,8 +142,9 @@
 	},
 	"version": "0.1.0",
 	"description": "Promise-based composition root for atom classification and enrichment",
-	"main": "./dist/index.js",
-	"types": "./dist/index.d.ts",
+	"main": "./dist/index.cjs",
+	"module": "./dist/index.js",
+	"types": "./dist/index.d.cts",
 	"files": [
 		"dist",
 		"README.md",
