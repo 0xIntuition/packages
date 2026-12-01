@@ -78,7 +78,15 @@ export function requiredTarballFiles(kind) {
 	if (kind === 'docs-only') {
 		return ['README.md', 'LICENSE'];
 	}
-	return ['dist/index.js', 'dist/index.d.ts', 'README.md', 'LICENSE'];
+	// Compiled packages ship both module formats (see docs/release.md, "Module formats").
+	return [
+		'dist/index.js',
+		'dist/index.d.ts',
+		'dist/index.cjs',
+		'dist/index.d.cts',
+		'README.md',
+		'LICENSE',
+	];
 }
 
 function internalDependencyEntries(manifest, fieldNames) {

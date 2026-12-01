@@ -6,8 +6,9 @@
 	"license": "MIT",
 	"type": "module",
 	"sideEffects": false,
-	"main": "./dist/index.js",
-	"types": "./dist/index.d.ts",
+	"main": "./dist/index.cjs",
+	"module": "./dist/index.js",
+	"types": "./dist/index.d.cts",
 	"files": [
 		"dist",
 		"README.md",
@@ -16,30 +17,112 @@
 	],
 	"exports": {
 		".": {
-			"types": "./dist/index.d.ts",
-			"import": "./dist/index.js"
+			"module-sync": {
+				"types": "./dist/index.d.ts",
+				"default": "./dist/index.js"
+			},
+			"import": {
+				"types": "./dist/index.d.ts",
+				"default": "./dist/index.js"
+			},
+			"require": {
+				"types": "./dist/index.d.cts",
+				"default": "./dist/index.cjs"
+			}
 		},
 		"./api": {
-			"types": "./dist/api/index.d.ts",
-			"import": "./dist/api/index.js"
+			"module-sync": {
+				"types": "./dist/api/index.d.ts",
+				"default": "./dist/api/index.js"
+			},
+			"import": {
+				"types": "./dist/api/index.d.ts",
+				"default": "./dist/api/index.js"
+			},
+			"require": {
+				"types": "./dist/api/index.d.cts",
+				"default": "./dist/api/index.cjs"
+			}
 		},
 		"./actions": {
-			"types": "./dist/actions/index.d.ts",
-			"import": "./dist/actions/index.js"
+			"module-sync": {
+				"types": "./dist/actions/index.d.ts",
+				"default": "./dist/actions/index.js"
+			},
+			"import": {
+				"types": "./dist/actions/index.d.ts",
+				"default": "./dist/actions/index.js"
+			},
+			"require": {
+				"types": "./dist/actions/index.d.cts",
+				"default": "./dist/actions/index.cjs"
+			}
 		},
 		"./protocol": {
-			"types": "./dist/protocol.d.ts",
-			"import": "./dist/protocol.js"
+			"module-sync": {
+				"types": "./dist/protocol.d.ts",
+				"default": "./dist/protocol.js"
+			},
+			"import": {
+				"types": "./dist/protocol.d.ts",
+				"default": "./dist/protocol.js"
+			},
+			"require": {
+				"types": "./dist/protocol.d.cts",
+				"default": "./dist/protocol.cjs"
+			}
 		},
 		"./trust-swap-and-bridge-router": {
-			"types": "./dist/trust-swap-and-bridge-router/index.d.ts",
-			"import": "./dist/trust-swap-and-bridge-router/index.js"
+			"module-sync": {
+				"types": "./dist/trust-swap-and-bridge-router/index.d.ts",
+				"default": "./dist/trust-swap-and-bridge-router/index.js"
+			},
+			"import": {
+				"types": "./dist/trust-swap-and-bridge-router/index.d.ts",
+				"default": "./dist/trust-swap-and-bridge-router/index.js"
+			},
+			"require": {
+				"types": "./dist/trust-swap-and-bridge-router/index.d.cts",
+				"default": "./dist/trust-swap-and-bridge-router/index.cjs"
+			}
 		},
 		"./utils": {
-			"types": "./dist/utils/index.d.ts",
-			"import": "./dist/utils/index.js"
+			"module-sync": {
+				"types": "./dist/utils/index.d.ts",
+				"default": "./dist/utils/index.js"
+			},
+			"import": {
+				"types": "./dist/utils/index.d.ts",
+				"default": "./dist/utils/index.js"
+			},
+			"require": {
+				"types": "./dist/utils/index.d.cts",
+				"default": "./dist/utils/index.cjs"
+			}
 		},
 		"./package.json": "./package.json"
+	},
+	"typesVersions": {
+		"*": {
+			"package.json": [
+				"package.json"
+			],
+			"api": [
+				"dist/api/index.d.cts"
+			],
+			"actions": [
+				"dist/actions/index.d.cts"
+			],
+			"protocol": [
+				"dist/protocol.d.cts"
+			],
+			"trust-swap-and-bridge-router": [
+				"dist/trust-swap-and-bridge-router/index.d.cts"
+			],
+			"utils": [
+				"dist/utils/index.d.cts"
+			]
+		}
 	},
 	"keywords": [
 		"intuition",
@@ -62,7 +145,7 @@
 		"tag": "latest"
 	},
 	"scripts": {
-		"build": "node ../../scripts/clean-dist.mjs && tsc -p tsconfig.build.json && node ../../scripts/normalize-dist-imports.mjs",
+		"build": "node ../../scripts/build-package.mjs",
 		"clean": "git clean -xdf .cache .turbo dist node_modules",
 		"dev": "tsc --watch",
 		"pack:dry-run": "bun run build && npm pack --ignore-scripts --dry-run --json",

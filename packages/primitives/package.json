@@ -6,8 +6,9 @@
 	"license": "MIT",
 	"type": "module",
 	"sideEffects": false,
-	"main": "./dist/index.js",
-	"types": "./dist/index.d.ts",
+	"main": "./dist/index.cjs",
+	"module": "./dist/index.js",
+	"types": "./dist/index.d.cts",
 	"files": [
 		"dist",
 		"README.md",
@@ -15,37 +16,145 @@
 	],
 	"exports": {
 		".": {
-			"types": "./dist/index.d.ts",
-			"import": "./dist/index.js"
+			"module-sync": {
+				"types": "./dist/index.d.ts",
+				"default": "./dist/index.js"
+			},
+			"import": {
+				"types": "./dist/index.d.ts",
+				"default": "./dist/index.js"
+			},
+			"require": {
+				"types": "./dist/index.d.cts",
+				"default": "./dist/index.cjs"
+			}
 		},
 		"./package.json": "./package.json",
 		"./atom": {
-			"types": "./dist/atom.d.ts",
-			"import": "./dist/atom.js"
+			"module-sync": {
+				"types": "./dist/atom.d.ts",
+				"default": "./dist/atom.js"
+			},
+			"import": {
+				"types": "./dist/atom.d.ts",
+				"default": "./dist/atom.js"
+			},
+			"require": {
+				"types": "./dist/atom.d.cts",
+				"default": "./dist/atom.cjs"
+			}
 		},
 		"./predicate": {
-			"types": "./dist/predicate.d.ts",
-			"import": "./dist/predicate.js"
+			"module-sync": {
+				"types": "./dist/predicate.d.ts",
+				"default": "./dist/predicate.js"
+			},
+			"import": {
+				"types": "./dist/predicate.d.ts",
+				"default": "./dist/predicate.js"
+			},
+			"require": {
+				"types": "./dist/predicate.d.cts",
+				"default": "./dist/predicate.cjs"
+			}
 		},
 		"./triple": {
-			"types": "./dist/triple.d.ts",
-			"import": "./dist/triple.js"
+			"module-sync": {
+				"types": "./dist/triple.d.ts",
+				"default": "./dist/triple.js"
+			},
+			"import": {
+				"types": "./dist/triple.d.ts",
+				"default": "./dist/triple.js"
+			},
+			"require": {
+				"types": "./dist/triple.d.cts",
+				"default": "./dist/triple.cjs"
+			}
 		},
 		"./discover": {
-			"types": "./dist/discover.d.ts",
-			"import": "./dist/discover.js"
+			"module-sync": {
+				"types": "./dist/discover.d.ts",
+				"default": "./dist/discover.js"
+			},
+			"import": {
+				"types": "./dist/discover.d.ts",
+				"default": "./dist/discover.js"
+			},
+			"require": {
+				"types": "./dist/discover.d.cts",
+				"default": "./dist/discover.cjs"
+			}
 		},
 		"./validate": {
-			"types": "./dist/validate.d.ts",
-			"import": "./dist/validate.js"
+			"module-sync": {
+				"types": "./dist/validate.d.ts",
+				"default": "./dist/validate.js"
+			},
+			"import": {
+				"types": "./dist/validate.d.ts",
+				"default": "./dist/validate.js"
+			},
+			"require": {
+				"types": "./dist/validate.d.cts",
+				"default": "./dist/validate.cjs"
+			}
 		},
 		"./types": {
-			"types": "./dist/types.d.ts",
-			"import": "./dist/types.js"
+			"module-sync": {
+				"types": "./dist/types.d.ts",
+				"default": "./dist/types.js"
+			},
+			"import": {
+				"types": "./dist/types.d.ts",
+				"default": "./dist/types.js"
+			},
+			"require": {
+				"types": "./dist/types.d.cts",
+				"default": "./dist/types.cjs"
+			}
 		},
 		"./anchor": {
-			"types": "./dist/anchor.d.ts",
-			"import": "./dist/anchor.js"
+			"module-sync": {
+				"types": "./dist/anchor.d.ts",
+				"default": "./dist/anchor.js"
+			},
+			"import": {
+				"types": "./dist/anchor.d.ts",
+				"default": "./dist/anchor.js"
+			},
+			"require": {
+				"types": "./dist/anchor.d.cts",
+				"default": "./dist/anchor.cjs"
+			}
+		}
+	},
+	"typesVersions": {
+		"*": {
+			"package.json": [
+				"package.json"
+			],
+			"atom": [
+				"dist/atom.d.cts"
+			],
+			"predicate": [
+				"dist/predicate.d.cts"
+			],
+			"triple": [
+				"dist/triple.d.cts"
+			],
+			"discover": [
+				"dist/discover.d.cts"
+			],
+			"validate": [
+				"dist/validate.d.cts"
+			],
+			"types": [
+				"dist/types.d.cts"
+			],
+			"anchor": [
+				"dist/anchor.d.cts"
+			]
 		}
 	},
 	"keywords": [
@@ -68,7 +177,7 @@
 		"tag": "latest"
 	},
 	"scripts": {
-		"build": "node ../../scripts/clean-dist.mjs && tsc -p tsconfig.build.json && node ../../scripts/normalize-dist-imports.mjs",
+		"build": "node ../../scripts/build-package.mjs",
 		"clean": "git clean -xdf .cache .turbo dist node_modules",
 		"dev": "tsc --watch",
 		"pack:dry-run": "bun run build && npm pack --ignore-scripts --dry-run --json",

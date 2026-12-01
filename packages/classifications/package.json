@@ -6,8 +6,9 @@
 	"license": "MIT",
 	"type": "module",
 	"sideEffects": false,
-	"main": "./dist/index.js",
-	"types": "./dist/index.d.ts",
+	"main": "./dist/index.cjs",
+	"module": "./dist/index.js",
+	"types": "./dist/index.d.cts",
 	"files": [
 		"dist",
 		"README.md",
@@ -15,21 +16,80 @@
 	],
 	"exports": {
 		".": {
-			"types": "./dist/index.d.ts",
-			"import": "./dist/index.js"
+			"module-sync": {
+				"types": "./dist/index.d.ts",
+				"default": "./dist/index.js"
+			},
+			"import": {
+				"types": "./dist/index.d.ts",
+				"default": "./dist/index.js"
+			},
+			"require": {
+				"types": "./dist/index.d.cts",
+				"default": "./dist/index.cjs"
+			}
 		},
 		"./package.json": "./package.json",
 		"./creation": {
-			"types": "./dist/generated/creation/index.d.ts",
-			"import": "./dist/generated/creation/index.js"
+			"module-sync": {
+				"types": "./dist/generated/creation/index.d.ts",
+				"default": "./dist/generated/creation/index.js"
+			},
+			"import": {
+				"types": "./dist/generated/creation/index.d.ts",
+				"default": "./dist/generated/creation/index.js"
+			},
+			"require": {
+				"types": "./dist/generated/creation/index.d.cts",
+				"default": "./dist/generated/creation/index.cjs"
+			}
 		},
 		"./creation/*": {
-			"types": "./dist/generated/creation/*.d.ts",
-			"import": "./dist/generated/creation/*.js"
+			"module-sync": {
+				"types": "./dist/generated/creation/*.d.ts",
+				"default": "./dist/generated/creation/*.js"
+			},
+			"import": {
+				"types": "./dist/generated/creation/*.d.ts",
+				"default": "./dist/generated/creation/*.js"
+			},
+			"require": {
+				"types": "./dist/generated/creation/*.d.cts",
+				"default": "./dist/generated/creation/*.cjs"
+			}
 		},
 		"./*": {
-			"types": "./dist/generated/specs/*.d.ts",
-			"import": "./dist/generated/specs/*.js"
+			"module-sync": {
+				"types": "./dist/generated/specs/*.d.ts",
+				"default": "./dist/generated/specs/*.js"
+			},
+			"import": {
+				"types": "./dist/generated/specs/*.d.ts",
+				"default": "./dist/generated/specs/*.js"
+			},
+			"require": {
+				"types": "./dist/generated/specs/*.d.cts",
+				"default": "./dist/generated/specs/*.cjs"
+			}
+		}
+	},
+	"typesVersions": {
+		"*": {
+			"dist/index.d.cts": [
+				"dist/index.d.cts"
+			],
+			"package.json": [
+				"package.json"
+			],
+			"creation": [
+				"dist/generated/creation/index.d.cts"
+			],
+			"creation/*": [
+				"dist/generated/creation/*.d.cts"
+			],
+			"*": [
+				"dist/generated/specs/*.d.cts"
+			]
 		}
 	},
 	"keywords": [
@@ -52,7 +112,7 @@
 		"tag": "latest"
 	},
 	"scripts": {
-		"build": "node ../../scripts/clean-dist.mjs && tsc -p tsconfig.build.json && node ../../scripts/normalize-dist-imports.mjs",
+		"build": "node ../../scripts/build-package.mjs",
 		"clean": "git clean -xdf .cache .turbo dist node_modules",
 		"creation-profiles:generate": "bun ../../scripts/generate-classification-creation-profiles.mjs",
 		"creation-profiles:check-generated": "node ../../scripts/check-classification-creation-profiles.mjs",

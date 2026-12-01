@@ -43,7 +43,12 @@ function resolveExport(specifier) {
 		}
 	}
 	assert(target, `${specifier}: subpath is not exported`);
-	const filename = typeof target === 'string' ? target : (target.types ?? target.import);
+	// Dual-format exports nest types per condition; the ESM (import) declarations are canonical.
+	const esm = target.import ?? target['module-sync'];
+	const filename =
+		typeof target === 'string'
+			? target
+			: (target.types ?? (typeof esm === 'string' ? esm : (esm?.types ?? esm?.default)));
 	const path = resolve(
 		dirname(manifestPath),
 		wildcard === undefined ? filename : filename.replaceAll('*', wildcard)

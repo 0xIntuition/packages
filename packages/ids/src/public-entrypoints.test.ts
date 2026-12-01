@@ -9,6 +9,7 @@ const packageJson = JSON.parse(
 	readFileSync(new URL('../package.json', import.meta.url), 'utf8')
 ) as {
 	main: string;
+	module: string;
 	types: string;
 	files: string[];
 	exports: Record<string, unknown>;
@@ -17,13 +18,15 @@ const packageJson = JSON.parse(
 
 describe('@0xintuition/ids package manifest', () => {
 	it('exports built entrypoints for npm consumers', () => {
-		expect(packageJson.main).toBe('./dist/index.js');
-		expect(packageJson.types).toBe('./dist/index.d.ts');
+		expect(packageJson.main).toBe('./dist/index.cjs');
+		expect(packageJson.module).toBe('./dist/index.js');
+		expect(packageJson.types).toBe('./dist/index.d.cts');
 		expect(packageJson.files).toEqual(['dist', 'README.md', 'LICENSE']);
 		expect(packageJson.exports).toMatchObject({
 			'.': {
-				types: './dist/index.d.ts',
-				import: './dist/index.js',
+				'module-sync': { types: './dist/index.d.ts', default: './dist/index.js' },
+				import: { types: './dist/index.d.ts', default: './dist/index.js' },
+				require: { types: './dist/index.d.cts', default: './dist/index.cjs' },
 			},
 			'./package.json': './package.json',
 		});
