@@ -7,8 +7,11 @@ creating them on-chain is a separate wallet transaction.
 
 ## Install only the layers you need
 
-The packages are ESM-only. Use `import`, and set `"type": "module"` in a Node
-application. The examples use TypeScript and `viem` 2.x.
+The packages ship ESM and CommonJS builds, so `import` and `require()` both work
+on Node.js 20+. On Node.js 20.19+ / 22.12+, `require()` loads the same ESM module
+instance as `import`. `@0xintuition/react` needs Node.js 20.19+ / 22.12+ for
+`require()`, because its `wagmi` peer dependency is ESM-only. The examples use
+ES modules, TypeScript, and `viem` 2.x.
 
 ```bash
 npm install @0xintuition/primitives viem@^2

@@ -9,6 +9,7 @@ import {
 	assertPublicTarballFiles,
 	assertRegistryIntegrity,
 	PACKAGES,
+	requiredTarballFiles,
 } from './package-registry.mjs';
 
 function fixture(t) {
@@ -30,6 +31,18 @@ function fixture(t) {
 	for (const { dirName } of PACKAGES) write(dirName);
 	return { root, write };
 }
+
+test('requires both module formats in compiled tarballs and none in docs-only ones', () => {
+	assert.deepEqual(requiredTarballFiles('compiled'), [
+		'dist/index.js',
+		'dist/index.d.ts',
+		'dist/index.cjs',
+		'dist/index.d.cts',
+		'README.md',
+		'LICENSE',
+	]);
+	assert.deepEqual(requiredTarballFiles('docs-only'), ['README.md', 'LICENSE']);
+});
 
 test('rejects a public package omitted from packing and publishing', (t) => {
 	const { root, write } = fixture(t);

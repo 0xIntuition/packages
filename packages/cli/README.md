@@ -14,7 +14,7 @@ Install the executable globally when you want the `intuition` command on your PA
 npm install -g @0xintuition/cli
 ```
 
-Runtime: ESM-only, Node.js 20+. The executable bundles its protocol, periphery and SDK code. The package declares those packages as exact dependencies because its exported TypeScript types reference their APIs; it also depends on `viem`.
+Runtime: the library ships ESM and CommonJS builds for Node.js 20+; on Node.js 20.19+ / 22.12+, `require()` loads the same ESM module instance. The `intuition` executable is ESM and bundles its protocol, periphery and SDK code. The package declares those packages as exact dependencies because its exported TypeScript types reference their APIs; it also depends on `viem`.
 
 ## Purpose
 

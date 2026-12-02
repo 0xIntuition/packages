@@ -6,8 +6,9 @@
 	"license": "MIT",
 	"type": "module",
 	"sideEffects": false,
-	"main": "./dist/index.js",
-	"types": "./dist/index.d.ts",
+	"main": "./dist/index.cjs",
+	"module": "./dist/index.js",
+	"types": "./dist/index.d.cts",
 	"files": [
 		"dist",
 		"src/testing/golden",
@@ -16,93 +17,383 @@
 	],
 	"exports": {
 		".": {
-			"types": "./dist/index.d.ts",
-			"import": "./dist/index.js"
+			"module-sync": {
+				"types": "./dist/index.d.ts",
+				"default": "./dist/index.js"
+			},
+			"import": {
+				"types": "./dist/index.d.ts",
+				"default": "./dist/index.js"
+			},
+			"require": {
+				"types": "./dist/index.d.cts",
+				"default": "./dist/index.cjs"
+			}
 		},
 		"./bounded-text": {
-			"types": "./dist/bounded-text.d.ts",
-			"import": "./dist/bounded-text.js"
+			"module-sync": {
+				"types": "./dist/bounded-text.d.ts",
+				"default": "./dist/bounded-text.js"
+			},
+			"import": {
+				"types": "./dist/bounded-text.d.ts",
+				"default": "./dist/bounded-text.js"
+			},
+			"require": {
+				"types": "./dist/bounded-text.d.cts",
+				"default": "./dist/bounded-text.cjs"
+			}
 		},
 		"./cache": {
-			"types": "./dist/cache.d.ts",
-			"import": "./dist/cache.js"
+			"module-sync": {
+				"types": "./dist/cache.d.ts",
+				"default": "./dist/cache.js"
+			},
+			"import": {
+				"types": "./dist/cache.d.ts",
+				"default": "./dist/cache.js"
+			},
+			"require": {
+				"types": "./dist/cache.d.cts",
+				"default": "./dist/cache.cjs"
+			}
 		},
 		"./errors": {
-			"types": "./dist/errors.d.ts",
-			"import": "./dist/errors.js"
+			"module-sync": {
+				"types": "./dist/errors.d.ts",
+				"default": "./dist/errors.js"
+			},
+			"import": {
+				"types": "./dist/errors.d.ts",
+				"default": "./dist/errors.js"
+			},
+			"require": {
+				"types": "./dist/errors.d.cts",
+				"default": "./dist/errors.cjs"
+			}
 		},
 		"./provider-observer": {
-			"types": "./dist/provider-observer.d.ts",
-			"import": "./dist/provider-observer.js"
+			"module-sync": {
+				"types": "./dist/provider-observer.d.ts",
+				"default": "./dist/provider-observer.js"
+			},
+			"import": {
+				"types": "./dist/provider-observer.d.ts",
+				"default": "./dist/provider-observer.js"
+			},
+			"require": {
+				"types": "./dist/provider-observer.d.cts",
+				"default": "./dist/provider-observer.cjs"
+			}
 		},
 		"./provider-metrics-contract": {
-			"types": "./dist/provider-metrics-contract.d.ts",
-			"import": "./dist/provider-metrics-contract.js"
+			"module-sync": {
+				"types": "./dist/provider-metrics-contract.d.ts",
+				"default": "./dist/provider-metrics-contract.js"
+			},
+			"import": {
+				"types": "./dist/provider-metrics-contract.d.ts",
+				"default": "./dist/provider-metrics-contract.js"
+			},
+			"require": {
+				"types": "./dist/provider-metrics-contract.d.cts",
+				"default": "./dist/provider-metrics-contract.cjs"
+			}
 		},
 		"./retry-after": {
-			"types": "./dist/retry-after.d.ts",
-			"import": "./dist/retry-after.js"
+			"module-sync": {
+				"types": "./dist/retry-after.d.ts",
+				"default": "./dist/retry-after.js"
+			},
+			"import": {
+				"types": "./dist/retry-after.d.ts",
+				"default": "./dist/retry-after.js"
+			},
+			"require": {
+				"types": "./dist/retry-after.d.cts",
+				"default": "./dist/retry-after.cjs"
+			}
 		},
 		"./letterboxd": {
-			"types": "./dist/letterboxd.d.ts",
-			"import": "./dist/letterboxd.js"
+			"module-sync": {
+				"types": "./dist/letterboxd.d.ts",
+				"default": "./dist/letterboxd.js"
+			},
+			"import": {
+				"types": "./dist/letterboxd.d.ts",
+				"default": "./dist/letterboxd.js"
+			},
+			"require": {
+				"types": "./dist/letterboxd.d.cts",
+				"default": "./dist/letterboxd.cjs"
+			}
 		},
 		"./letterboxd-page": {
-			"types": "./dist/letterboxd-page.d.ts",
-			"import": "./dist/letterboxd-page.js"
+			"module-sync": {
+				"types": "./dist/letterboxd-page.d.ts",
+				"default": "./dist/letterboxd-page.js"
+			},
+			"import": {
+				"types": "./dist/letterboxd-page.d.ts",
+				"default": "./dist/letterboxd-page.js"
+			},
+			"require": {
+				"types": "./dist/letterboxd-page.d.cts",
+				"default": "./dist/letterboxd-page.cjs"
+			}
 		},
 		"./tmdb": {
-			"types": "./dist/tmdb.d.ts",
-			"import": "./dist/tmdb.js"
+			"module-sync": {
+				"types": "./dist/tmdb.d.ts",
+				"default": "./dist/tmdb.js"
+			},
+			"import": {
+				"types": "./dist/tmdb.d.ts",
+				"default": "./dist/tmdb.js"
+			},
+			"require": {
+				"types": "./dist/tmdb.d.cts",
+				"default": "./dist/tmdb.cjs"
+			}
 		},
 		"./testing/prometheus-exposition": {
-			"types": "./dist/testing/prometheus-exposition.d.ts",
-			"import": "./dist/testing/prometheus-exposition.js"
+			"module-sync": {
+				"types": "./dist/testing/prometheus-exposition.d.ts",
+				"default": "./dist/testing/prometheus-exposition.js"
+			},
+			"import": {
+				"types": "./dist/testing/prometheus-exposition.d.ts",
+				"default": "./dist/testing/prometheus-exposition.js"
+			},
+			"require": {
+				"types": "./dist/testing/prometheus-exposition.d.cts",
+				"default": "./dist/testing/prometheus-exposition.cjs"
+			}
 		},
 		"./outcome": {
-			"types": "./dist/outcome.d.ts",
-			"import": "./dist/outcome.js"
+			"module-sync": {
+				"types": "./dist/outcome.d.ts",
+				"default": "./dist/outcome.js"
+			},
+			"import": {
+				"types": "./dist/outcome.d.ts",
+				"default": "./dist/outcome.js"
+			},
+			"require": {
+				"types": "./dist/outcome.d.cts",
+				"default": "./dist/outcome.cjs"
+			}
 		},
 		"./circuit-breaker": {
-			"types": "./dist/circuit-breaker.d.ts",
-			"import": "./dist/circuit-breaker.js"
+			"module-sync": {
+				"types": "./dist/circuit-breaker.d.ts",
+				"default": "./dist/circuit-breaker.js"
+			},
+			"import": {
+				"types": "./dist/circuit-breaker.d.ts",
+				"default": "./dist/circuit-breaker.js"
+			},
+			"require": {
+				"types": "./dist/circuit-breaker.d.cts",
+				"default": "./dist/circuit-breaker.cjs"
+			}
 		},
 		"./concurrency": {
-			"types": "./dist/concurrency.d.ts",
-			"import": "./dist/concurrency.js"
+			"module-sync": {
+				"types": "./dist/concurrency.d.ts",
+				"default": "./dist/concurrency.js"
+			},
+			"import": {
+				"types": "./dist/concurrency.d.ts",
+				"default": "./dist/concurrency.js"
+			},
+			"require": {
+				"types": "./dist/concurrency.d.cts",
+				"default": "./dist/concurrency.cjs"
+			}
 		},
 		"./package.json": "./package.json",
 		"./provider-metrics-contract.expected": {
-			"types": "./dist/provider-metrics-contract.expected.d.ts",
-			"import": "./dist/provider-metrics-contract.expected.js"
+			"module-sync": {
+				"types": "./dist/provider-metrics-contract.expected.d.ts",
+				"default": "./dist/provider-metrics-contract.expected.js"
+			},
+			"import": {
+				"types": "./dist/provider-metrics-contract.expected.d.ts",
+				"default": "./dist/provider-metrics-contract.expected.js"
+			},
+			"require": {
+				"types": "./dist/provider-metrics-contract.expected.d.cts",
+				"default": "./dist/provider-metrics-contract.expected.cjs"
+			}
 		},
 		"./provider-registry": {
-			"types": "./dist/provider-registry/index.d.ts",
-			"import": "./dist/provider-registry/index.js"
+			"module-sync": {
+				"types": "./dist/provider-registry/index.d.ts",
+				"default": "./dist/provider-registry/index.js"
+			},
+			"import": {
+				"types": "./dist/provider-registry/index.d.ts",
+				"default": "./dist/provider-registry/index.js"
+			},
+			"require": {
+				"types": "./dist/provider-registry/index.d.cts",
+				"default": "./dist/provider-registry/index.cjs"
+			}
 		},
 		"./provider-request-observation": {
-			"types": "./dist/provider-request-observation.d.ts",
-			"import": "./dist/provider-request-observation.js"
+			"module-sync": {
+				"types": "./dist/provider-request-observation.d.ts",
+				"default": "./dist/provider-request-observation.js"
+			},
+			"import": {
+				"types": "./dist/provider-request-observation.d.ts",
+				"default": "./dist/provider-request-observation.js"
+			},
+			"require": {
+				"types": "./dist/provider-request-observation.d.cts",
+				"default": "./dist/provider-request-observation.cjs"
+			}
 		},
 		"./request-slot": {
-			"types": "./dist/request-slot.d.ts",
-			"import": "./dist/request-slot.js"
+			"module-sync": {
+				"types": "./dist/request-slot.d.ts",
+				"default": "./dist/request-slot.js"
+			},
+			"import": {
+				"types": "./dist/request-slot.d.ts",
+				"default": "./dist/request-slot.js"
+			},
+			"require": {
+				"types": "./dist/request-slot.d.cts",
+				"default": "./dist/request-slot.cjs"
+			}
 		},
 		"./testing/provider-golden": {
-			"types": "./dist/testing/provider-golden.d.ts",
-			"import": "./dist/testing/provider-golden.js"
+			"module-sync": {
+				"types": "./dist/testing/provider-golden.d.ts",
+				"default": "./dist/testing/provider-golden.js"
+			},
+			"import": {
+				"types": "./dist/testing/provider-golden.d.ts",
+				"default": "./dist/testing/provider-golden.js"
+			},
+			"require": {
+				"types": "./dist/testing/provider-golden.d.cts",
+				"default": "./dist/testing/provider-golden.cjs"
+			}
 		},
 		"./testing/held-request-slot": {
-			"types": "./dist/testing/held-request-slot.d.ts",
-			"import": "./dist/testing/held-request-slot.js"
+			"module-sync": {
+				"types": "./dist/testing/held-request-slot.d.ts",
+				"default": "./dist/testing/held-request-slot.js"
+			},
+			"import": {
+				"types": "./dist/testing/held-request-slot.d.ts",
+				"default": "./dist/testing/held-request-slot.js"
+			},
+			"require": {
+				"types": "./dist/testing/held-request-slot.d.cts",
+				"default": "./dist/testing/held-request-slot.cjs"
+			}
 		},
 		"./testing/virtual-clock": {
-			"types": "./dist/testing/virtual-clock.d.ts",
-			"import": "./dist/testing/virtual-clock.js"
+			"module-sync": {
+				"types": "./dist/testing/virtual-clock.d.ts",
+				"default": "./dist/testing/virtual-clock.js"
+			},
+			"import": {
+				"types": "./dist/testing/virtual-clock.d.ts",
+				"default": "./dist/testing/virtual-clock.js"
+			},
+			"require": {
+				"types": "./dist/testing/virtual-clock.d.cts",
+				"default": "./dist/testing/virtual-clock.cjs"
+			}
 		},
 		"./provider-metrics": {
-			"types": "./dist/provider-metrics-contract.d.ts",
-			"import": "./dist/provider-metrics-contract.js"
+			"module-sync": {
+				"types": "./dist/provider-metrics-contract.d.ts",
+				"default": "./dist/provider-metrics-contract.js"
+			},
+			"import": {
+				"types": "./dist/provider-metrics-contract.d.ts",
+				"default": "./dist/provider-metrics-contract.js"
+			},
+			"require": {
+				"types": "./dist/provider-metrics-contract.d.cts",
+				"default": "./dist/provider-metrics-contract.cjs"
+			}
+		}
+	},
+	"typesVersions": {
+		"*": {
+			"package.json": [
+				"package.json"
+			],
+			"bounded-text": [
+				"dist/bounded-text.d.cts"
+			],
+			"cache": [
+				"dist/cache.d.cts"
+			],
+			"errors": [
+				"dist/errors.d.cts"
+			],
+			"provider-observer": [
+				"dist/provider-observer.d.cts"
+			],
+			"provider-metrics-contract": [
+				"dist/provider-metrics-contract.d.cts"
+			],
+			"retry-after": [
+				"dist/retry-after.d.cts"
+			],
+			"letterboxd": [
+				"dist/letterboxd.d.cts"
+			],
+			"letterboxd-page": [
+				"dist/letterboxd-page.d.cts"
+			],
+			"tmdb": [
+				"dist/tmdb.d.cts"
+			],
+			"testing/prometheus-exposition": [
+				"dist/testing/prometheus-exposition.d.cts"
+			],
+			"outcome": [
+				"dist/outcome.d.cts"
+			],
+			"circuit-breaker": [
+				"dist/circuit-breaker.d.cts"
+			],
+			"concurrency": [
+				"dist/concurrency.d.cts"
+			],
+			"provider-metrics-contract.expected": [
+				"dist/provider-metrics-contract.expected.d.cts"
+			],
+			"provider-registry": [
+				"dist/provider-registry/index.d.cts"
+			],
+			"provider-request-observation": [
+				"dist/provider-request-observation.d.cts"
+			],
+			"request-slot": [
+				"dist/request-slot.d.cts"
+			],
+			"testing/provider-golden": [
+				"dist/testing/provider-golden.d.cts"
+			],
+			"testing/held-request-slot": [
+				"dist/testing/held-request-slot.d.cts"
+			],
+			"testing/virtual-clock": [
+				"dist/testing/virtual-clock.d.cts"
+			],
+			"provider-metrics": [
+				"dist/provider-metrics-contract.d.cts"
+			]
 		}
 	},
 	"keywords": [
@@ -124,7 +415,7 @@
 		"tag": "latest"
 	},
 	"scripts": {
-		"build": "node ../../scripts/clean-dist.mjs && tsc -p tsconfig.build.json && node ../../scripts/normalize-dist-imports.mjs",
+		"build": "node ../../scripts/build-package.mjs",
 		"clean": "git clean -xdf .cache .turbo dist node_modules",
 		"dev": "tsc --watch",
 		"pack:dry-run": "bun run build && npm pack --ignore-scripts --dry-run --json",

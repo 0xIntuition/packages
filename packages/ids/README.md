@@ -4,7 +4,7 @@ Deterministic content-addressable ID utilities for Intuition atoms, triples, cou
 
 OAuth atom helpers use the identity-sensitive schema context at https://schema.intuition.systems/v1/oauth-atom.jsonld.
 
-Runtime: ESM-only. This package does not publish CommonJS `require` entrypoints.
+Runtime: ESM and CommonJS. `import` works on Node.js 20+. `require()` works on Node.js 20+, and on Node.js 20.19+ / 22.12+ it loads the same ESM module instance.
 
 ## Install
 

@@ -4,126 +4,507 @@
 	"type": "module",
 	"exports": {
 		".": {
-			"types": "./dist/index.d.ts",
-			"import": "./dist/index.js"
+			"module-sync": {
+				"types": "./dist/index.d.ts",
+				"default": "./dist/index.js"
+			},
+			"import": {
+				"types": "./dist/index.d.ts",
+				"default": "./dist/index.js"
+			},
+			"require": {
+				"types": "./dist/index.d.cts",
+				"default": "./dist/index.cjs"
+			}
 		},
 		"./types": {
-			"types": "./dist/types.d.ts",
-			"import": "./dist/types.js"
+			"module-sync": {
+				"types": "./dist/types.d.ts",
+				"default": "./dist/types.js"
+			},
+			"import": {
+				"types": "./dist/types.d.ts",
+				"default": "./dist/types.js"
+			},
+			"require": {
+				"types": "./dist/types.d.cts",
+				"default": "./dist/types.cjs"
+			}
 		},
 		"./handoff": {
-			"types": "./dist/handoff.d.ts",
-			"import": "./dist/handoff.js"
+			"module-sync": {
+				"types": "./dist/handoff.d.ts",
+				"default": "./dist/handoff.js"
+			},
+			"import": {
+				"types": "./dist/handoff.d.ts",
+				"default": "./dist/handoff.js"
+			},
+			"require": {
+				"types": "./dist/handoff.d.cts",
+				"default": "./dist/handoff.cjs"
+			}
 		},
 		"./provider-data": {
-			"types": "./dist/provider-data.d.ts",
-			"import": "./dist/provider-data.js"
+			"module-sync": {
+				"types": "./dist/provider-data.d.ts",
+				"default": "./dist/provider-data.js"
+			},
+			"import": {
+				"types": "./dist/provider-data.d.ts",
+				"default": "./dist/provider-data.js"
+			},
+			"require": {
+				"types": "./dist/provider-data.d.cts",
+				"default": "./dist/provider-data.cjs"
+			}
 		},
 		"./plugins": {
-			"types": "./dist/plugins.d.ts",
-			"import": "./dist/plugins.js"
+			"module-sync": {
+				"types": "./dist/plugins.d.ts",
+				"default": "./dist/plugins.js"
+			},
+			"import": {
+				"types": "./dist/plugins.d.ts",
+				"default": "./dist/plugins.js"
+			},
+			"require": {
+				"types": "./dist/plugins.d.cts",
+				"default": "./dist/plugins.cjs"
+			}
 		},
 		"./providers": {
-			"types": "./dist/plugins/providers/index.d.ts",
-			"import": "./dist/plugins/providers/index.js"
+			"module-sync": {
+				"types": "./dist/plugins/providers/index.d.ts",
+				"default": "./dist/plugins/providers/index.js"
+			},
+			"import": {
+				"types": "./dist/plugins/providers/index.d.ts",
+				"default": "./dist/plugins/providers/index.js"
+			},
+			"require": {
+				"types": "./dist/plugins/providers/index.d.cts",
+				"default": "./dist/plugins/providers/index.cjs"
+			}
 		},
 		"./presets": {
-			"types": "./dist/presets/index.d.ts",
-			"import": "./dist/presets/index.js"
+			"module-sync": {
+				"types": "./dist/presets/index.d.ts",
+				"default": "./dist/presets/index.js"
+			},
+			"import": {
+				"types": "./dist/presets/index.d.ts",
+				"default": "./dist/presets/index.js"
+			},
+			"require": {
+				"types": "./dist/presets/index.d.cts",
+				"default": "./dist/presets/index.cjs"
+			}
 		},
 		"./engine": {
-			"types": "./dist/engine.d.ts",
-			"import": "./dist/engine.js"
+			"module-sync": {
+				"types": "./dist/engine.d.ts",
+				"default": "./dist/engine.js"
+			},
+			"import": {
+				"types": "./dist/engine.d.ts",
+				"default": "./dist/engine.js"
+			},
+			"require": {
+				"types": "./dist/engine.d.cts",
+				"default": "./dist/engine.cjs"
+			}
 		},
 		"./plugin-registry": {
-			"types": "./dist/plugin-registry.d.ts",
-			"import": "./dist/plugin-registry.js"
+			"module-sync": {
+				"types": "./dist/plugin-registry.d.ts",
+				"default": "./dist/plugin-registry.js"
+			},
+			"import": {
+				"types": "./dist/plugin-registry.d.ts",
+				"default": "./dist/plugin-registry.js"
+			},
+			"require": {
+				"types": "./dist/plugin-registry.d.cts",
+				"default": "./dist/plugin-registry.cjs"
+			}
 		},
 		"./cache": {
-			"types": "./dist/cache.d.ts",
-			"import": "./dist/cache.js"
+			"module-sync": {
+				"types": "./dist/cache.d.ts",
+				"default": "./dist/cache.js"
+			},
+			"import": {
+				"types": "./dist/cache.d.ts",
+				"default": "./dist/cache.js"
+			},
+			"require": {
+				"types": "./dist/cache.d.cts",
+				"default": "./dist/cache.cjs"
+			}
 		},
 		"./testing": {
-			"types": "./dist/testing/index.d.ts",
-			"import": "./dist/testing/index.js"
+			"module-sync": {
+				"types": "./dist/testing/index.d.ts",
+				"default": "./dist/testing/index.js"
+			},
+			"import": {
+				"types": "./dist/testing/index.d.ts",
+				"default": "./dist/testing/index.js"
+			},
+			"require": {
+				"types": "./dist/testing/index.d.cts",
+				"default": "./dist/testing/index.cjs"
+			}
 		},
 		"./classifications": {
-			"types": "./dist/classifications/index.d.ts",
-			"import": "./dist/classifications/index.js"
+			"module-sync": {
+				"types": "./dist/classifications/index.d.ts",
+				"default": "./dist/classifications/index.js"
+			},
+			"import": {
+				"types": "./dist/classifications/index.d.ts",
+				"default": "./dist/classifications/index.js"
+			},
+			"require": {
+				"types": "./dist/classifications/index.d.cts",
+				"default": "./dist/classifications/index.cjs"
+			}
 		},
 		"./classifications/defaults": {
-			"types": "./dist/classifications/defaults.d.ts",
-			"import": "./dist/classifications/defaults.js"
+			"module-sync": {
+				"types": "./dist/classifications/defaults.d.ts",
+				"default": "./dist/classifications/defaults.js"
+			},
+			"import": {
+				"types": "./dist/classifications/defaults.d.ts",
+				"default": "./dist/classifications/defaults.js"
+			},
+			"require": {
+				"types": "./dist/classifications/defaults.d.cts",
+				"default": "./dist/classifications/defaults.cjs"
+			}
 		},
 		"./classifications/registry": {
-			"types": "./dist/classifications/registry.d.ts",
-			"import": "./dist/classifications/registry.js"
+			"module-sync": {
+				"types": "./dist/classifications/registry.d.ts",
+				"default": "./dist/classifications/registry.js"
+			},
+			"import": {
+				"types": "./dist/classifications/registry.d.ts",
+				"default": "./dist/classifications/registry.js"
+			},
+			"require": {
+				"types": "./dist/classifications/registry.d.cts",
+				"default": "./dist/classifications/registry.cjs"
+			}
 		},
 		"./classifications/schemas": {
-			"types": "./dist/classifications/schemas.d.ts",
-			"import": "./dist/classifications/schemas.js"
+			"module-sync": {
+				"types": "./dist/classifications/schemas.d.ts",
+				"default": "./dist/classifications/schemas.js"
+			},
+			"import": {
+				"types": "./dist/classifications/schemas.d.ts",
+				"default": "./dist/classifications/schemas.js"
+			},
+			"require": {
+				"types": "./dist/classifications/schemas.d.cts",
+				"default": "./dist/classifications/schemas.cjs"
+			}
 		},
 		"./provider-external-data": {
-			"types": "./dist/provider-external-data.d.ts",
-			"import": "./dist/provider-external-data.js"
+			"module-sync": {
+				"types": "./dist/provider-external-data.d.ts",
+				"default": "./dist/provider-external-data.js"
+			},
+			"import": {
+				"types": "./dist/provider-external-data.d.ts",
+				"default": "./dist/provider-external-data.js"
+			},
+			"require": {
+				"types": "./dist/provider-external-data.d.cts",
+				"default": "./dist/provider-external-data.cjs"
+			}
 		},
 		"./provider-plan": {
-			"types": "./dist/provider-plan.d.ts",
-			"import": "./dist/provider-plan.js"
+			"module-sync": {
+				"types": "./dist/provider-plan.d.ts",
+				"default": "./dist/provider-plan.js"
+			},
+			"import": {
+				"types": "./dist/provider-plan.d.ts",
+				"default": "./dist/provider-plan.js"
+			},
+			"require": {
+				"types": "./dist/provider-plan.d.cts",
+				"default": "./dist/provider-plan.cjs"
+			}
 		},
 		"./slug-aliases": {
-			"types": "./dist/slug-aliases.d.ts",
-			"import": "./dist/slug-aliases.js"
+			"module-sync": {
+				"types": "./dist/slug-aliases.d.ts",
+				"default": "./dist/slug-aliases.js"
+			},
+			"import": {
+				"types": "./dist/slug-aliases.d.ts",
+				"default": "./dist/slug-aliases.js"
+			},
+			"require": {
+				"types": "./dist/slug-aliases.d.cts",
+				"default": "./dist/slug-aliases.cjs"
+			}
 		},
 		"./extraction": {
-			"types": "./dist/extraction/index.d.ts",
-			"import": "./dist/extraction/index.js"
+			"module-sync": {
+				"types": "./dist/extraction/index.d.ts",
+				"default": "./dist/extraction/index.js"
+			},
+			"import": {
+				"types": "./dist/extraction/index.d.ts",
+				"default": "./dist/extraction/index.js"
+			},
+			"require": {
+				"types": "./dist/extraction/index.d.cts",
+				"default": "./dist/extraction/index.cjs"
+			}
 		},
 		"./package.json": "./package.json",
 		"./data-resolved-schema": {
-			"types": "./dist/data-resolved-schema.d.ts",
-			"import": "./dist/data-resolved-schema.js"
+			"module-sync": {
+				"types": "./dist/data-resolved-schema.d.ts",
+				"default": "./dist/data-resolved-schema.js"
+			},
+			"import": {
+				"types": "./dist/data-resolved-schema.d.ts",
+				"default": "./dist/data-resolved-schema.js"
+			},
+			"require": {
+				"types": "./dist/data-resolved-schema.d.cts",
+				"default": "./dist/data-resolved-schema.cjs"
+			}
 		},
 		"./spotify-client": {
-			"types": "./dist/plugins/providers/spotify/client.d.ts",
-			"import": "./dist/plugins/providers/spotify/client.js"
+			"module-sync": {
+				"types": "./dist/plugins/providers/spotify/client.d.ts",
+				"default": "./dist/plugins/providers/spotify/client.js"
+			},
+			"import": {
+				"types": "./dist/plugins/providers/spotify/client.d.ts",
+				"default": "./dist/plugins/providers/spotify/client.js"
+			},
+			"require": {
+				"types": "./dist/plugins/providers/spotify/client.d.cts",
+				"default": "./dist/plugins/providers/spotify/client.cjs"
+			}
 		},
 		"./tmdb-request-observer": {
-			"types": "./dist/plugins/providers/tmdb/request-observer.d.ts",
-			"import": "./dist/plugins/providers/tmdb/request-observer.js"
+			"module-sync": {
+				"types": "./dist/plugins/providers/tmdb/request-observer.d.ts",
+				"default": "./dist/plugins/providers/tmdb/request-observer.js"
+			},
+			"import": {
+				"types": "./dist/plugins/providers/tmdb/request-observer.d.ts",
+				"default": "./dist/plugins/providers/tmdb/request-observer.js"
+			},
+			"require": {
+				"types": "./dist/plugins/providers/tmdb/request-observer.d.cts",
+				"default": "./dist/plugins/providers/tmdb/request-observer.cjs"
+			}
 		},
 		"./provider-fetch": {
-			"types": "./dist/plugins/providers/__shared__/provider-fetch.d.ts",
-			"import": "./dist/plugins/providers/__shared__/provider-fetch.js"
+			"module-sync": {
+				"types": "./dist/plugins/providers/__shared__/provider-fetch.d.ts",
+				"default": "./dist/plugins/providers/__shared__/provider-fetch.js"
+			},
+			"import": {
+				"types": "./dist/plugins/providers/__shared__/provider-fetch.d.ts",
+				"default": "./dist/plugins/providers/__shared__/provider-fetch.js"
+			},
+			"require": {
+				"types": "./dist/plugins/providers/__shared__/provider-fetch.d.cts",
+				"default": "./dist/plugins/providers/__shared__/provider-fetch.cjs"
+			}
 		},
 		"./plugin-api": {
-			"types": "./dist/plugin-api.d.ts",
-			"import": "./dist/plugin-api.js"
+			"module-sync": {
+				"types": "./dist/plugin-api.d.ts",
+				"default": "./dist/plugin-api.js"
+			},
+			"import": {
+				"types": "./dist/plugin-api.d.ts",
+				"default": "./dist/plugin-api.js"
+			},
+			"require": {
+				"types": "./dist/plugin-api.d.cts",
+				"default": "./dist/plugin-api.cjs"
+			}
 		},
 		"./outcome": {
-			"types": "./dist/outcome.d.ts",
-			"import": "./dist/outcome.js"
+			"module-sync": {
+				"types": "./dist/outcome.d.ts",
+				"default": "./dist/outcome.js"
+			},
+			"import": {
+				"types": "./dist/outcome.d.ts",
+				"default": "./dist/outcome.js"
+			},
+			"require": {
+				"types": "./dist/outcome.d.cts",
+				"default": "./dist/outcome.cjs"
+			}
 		},
 		"./adapters/upstash": {
-			"types": "./dist/adapters/upstash.d.ts",
-			"import": "./dist/adapters/upstash.js"
+			"module-sync": {
+				"types": "./dist/adapters/upstash.d.ts",
+				"default": "./dist/adapters/upstash.js"
+			},
+			"import": {
+				"types": "./dist/adapters/upstash.d.ts",
+				"default": "./dist/adapters/upstash.js"
+			},
+			"require": {
+				"types": "./dist/adapters/upstash.d.cts",
+				"default": "./dist/adapters/upstash.cjs"
+			}
 		},
 		"./ssrf": {
-			"types": "./dist/ssrf.d.ts",
-			"import": "./dist/ssrf.js"
+			"module-sync": {
+				"types": "./dist/ssrf.d.ts",
+				"default": "./dist/ssrf.js"
+			},
+			"import": {
+				"types": "./dist/ssrf.d.ts",
+				"default": "./dist/ssrf.js"
+			},
+			"require": {
+				"types": "./dist/ssrf.d.cts",
+				"default": "./dist/ssrf.cjs"
+			}
 		},
 		"./identifier-rung-projection": {
-			"types": "./dist/identifier-rung-projection.d.ts",
-			"import": "./dist/identifier-rung-projection.js"
+			"module-sync": {
+				"types": "./dist/identifier-rung-projection.d.ts",
+				"default": "./dist/identifier-rung-projection.js"
+			},
+			"import": {
+				"types": "./dist/identifier-rung-projection.d.ts",
+				"default": "./dist/identifier-rung-projection.js"
+			},
+			"require": {
+				"types": "./dist/identifier-rung-projection.d.cts",
+				"default": "./dist/identifier-rung-projection.cjs"
+			}
 		},
 		"./url-hygiene": {
-			"types": "./dist/url-hygiene.d.ts",
-			"import": "./dist/url-hygiene.js"
+			"module-sync": {
+				"types": "./dist/url-hygiene.d.ts",
+				"default": "./dist/url-hygiene.js"
+			},
+			"import": {
+				"types": "./dist/url-hygiene.d.ts",
+				"default": "./dist/url-hygiene.js"
+			},
+			"require": {
+				"types": "./dist/url-hygiene.d.cts",
+				"default": "./dist/url-hygiene.cjs"
+			}
+		}
+	},
+	"typesVersions": {
+		"*": {
+			"package.json": [
+				"package.json"
+			],
+			"types": [
+				"dist/types.d.cts"
+			],
+			"handoff": [
+				"dist/handoff.d.cts"
+			],
+			"provider-data": [
+				"dist/provider-data.d.cts"
+			],
+			"plugins": [
+				"dist/plugins.d.cts"
+			],
+			"providers": [
+				"dist/plugins/providers/index.d.cts"
+			],
+			"presets": [
+				"dist/presets/index.d.cts"
+			],
+			"engine": [
+				"dist/engine.d.cts"
+			],
+			"plugin-registry": [
+				"dist/plugin-registry.d.cts"
+			],
+			"cache": [
+				"dist/cache.d.cts"
+			],
+			"testing": [
+				"dist/testing/index.d.cts"
+			],
+			"classifications": [
+				"dist/classifications/index.d.cts"
+			],
+			"classifications/defaults": [
+				"dist/classifications/defaults.d.cts"
+			],
+			"classifications/registry": [
+				"dist/classifications/registry.d.cts"
+			],
+			"classifications/schemas": [
+				"dist/classifications/schemas.d.cts"
+			],
+			"provider-external-data": [
+				"dist/provider-external-data.d.cts"
+			],
+			"provider-plan": [
+				"dist/provider-plan.d.cts"
+			],
+			"slug-aliases": [
+				"dist/slug-aliases.d.cts"
+			],
+			"extraction": [
+				"dist/extraction/index.d.cts"
+			],
+			"data-resolved-schema": [
+				"dist/data-resolved-schema.d.cts"
+			],
+			"spotify-client": [
+				"dist/plugins/providers/spotify/client.d.cts"
+			],
+			"tmdb-request-observer": [
+				"dist/plugins/providers/tmdb/request-observer.d.cts"
+			],
+			"provider-fetch": [
+				"dist/plugins/providers/__shared__/provider-fetch.d.cts"
+			],
+			"plugin-api": [
+				"dist/plugin-api.d.cts"
+			],
+			"outcome": [
+				"dist/outcome.d.cts"
+			],
+			"adapters/upstash": [
+				"dist/adapters/upstash.d.cts"
+			],
+			"ssrf": [
+				"dist/ssrf.d.cts"
+			],
+			"identifier-rung-projection": [
+				"dist/identifier-rung-projection.d.cts"
+			],
+			"url-hygiene": [
+				"dist/url-hygiene.d.cts"
+			]
 		}
 	},
 	"license": "MIT",
 	"scripts": {
-		"build": "node ../../scripts/clean-dist.mjs && tsc -p tsconfig.build.json && node ../../scripts/normalize-dist-imports.mjs",
+		"build": "node ../../scripts/build-package.mjs",
 		"clean": "git clean -xdf .cache .turbo dist node_modules",
 		"dev": "tsc --watch",
 		"pack:dry-run": "bun run build && npm pack --ignore-scripts --dry-run --json",
@@ -160,8 +541,9 @@
 	"version": "0.1.0",
 	"description": "Composable atom enrichment engine, provider adapters, extraction, and cache contracts",
 	"sideEffects": false,
-	"main": "./dist/index.js",
-	"types": "./dist/index.d.ts",
+	"main": "./dist/index.cjs",
+	"module": "./dist/index.js",
+	"types": "./dist/index.d.cts",
 	"files": [
 		"dist",
 		"README.md",

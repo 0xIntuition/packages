@@ -8,7 +8,7 @@ Classifies and normalizes arbitrary string inputs into structured types. Detects
 bun add @0xintuition/atom-parser
 ```
 
-The package ships compiled ESM and TypeScript declarations. It uses standard Fetch and Web Streams APIs for remote inspection; Node.js 22+ and Bun are supported. Local detection can run without network access by passing `{ remoteFetch: false }`.
+The package ships compiled ESM and CommonJS builds with TypeScript declarations; `import` and `require()` both work. The CommonJS build inlines the ESM-only `multiformats` dependency (see [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md)). It uses standard Fetch and Web Streams APIs for remote inspection; Node.js 22+ and Bun are supported. Local detection can run without network access by passing `{ remoteFetch: false }`.
 
 ## Quick Start
 

@@ -1,7 +1,7 @@
 # @0xintuition/iid-ladder
 
 Shared identifier-projection ladder for application, seed, and import pipelines.
-ESM-only.
+ESM and CommonJS. `import` and `require()` work on Node.js 20+.
 
 ## Install
 

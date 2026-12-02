@@ -2,7 +2,7 @@
 
 High-level atom, claim, predicate, classification, and validation helpers for building with Intuition off-chain data.
 
-Runtime: ESM-only. This package does not publish CommonJS `require` entrypoints.
+Runtime: ESM and CommonJS. `import` works on Node.js 20+. `require()` works on Node.js 20+, and on Node.js 20.19+ / 22.12+ it loads the same ESM module instance.
 
 ## Install
 

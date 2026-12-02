@@ -6,8 +6,9 @@
 	"license": "MIT",
 	"type": "module",
 	"sideEffects": false,
-	"main": "./dist/index.js",
-	"types": "./dist/index.d.ts",
+	"main": "./dist/index.cjs",
+	"module": "./dist/index.js",
+	"types": "./dist/index.d.cts",
 	"files": [
 		"dist",
 		"README.md",
@@ -15,13 +16,46 @@
 	],
 	"exports": {
 		".": {
-			"types": "./dist/index.d.ts",
-			"import": "./dist/index.js"
+			"module-sync": {
+				"types": "./dist/index.d.ts",
+				"default": "./dist/index.js"
+			},
+			"import": {
+				"types": "./dist/index.d.ts",
+				"default": "./dist/index.js"
+			},
+			"require": {
+				"types": "./dist/index.d.cts",
+				"default": "./dist/index.cjs"
+			}
 		},
 		"./package.json": "./package.json",
 		"./*": {
-			"types": "./dist/generated/types/*.d.ts",
-			"import": "./dist/generated/types/*.js"
+			"module-sync": {
+				"types": "./dist/generated/types/*.d.ts",
+				"default": "./dist/generated/types/*.js"
+			},
+			"import": {
+				"types": "./dist/generated/types/*.d.ts",
+				"default": "./dist/generated/types/*.js"
+			},
+			"require": {
+				"types": "./dist/generated/types/*.d.cts",
+				"default": "./dist/generated/types/*.cjs"
+			}
+		}
+	},
+	"typesVersions": {
+		"*": {
+			"dist/index.d.cts": [
+				"dist/index.d.cts"
+			],
+			"package.json": [
+				"package.json"
+			],
+			"*": [
+				"dist/generated/types/*.d.cts"
+			]
 		}
 	},
 	"keywords": [
@@ -44,7 +78,7 @@
 		"tag": "latest"
 	},
 	"scripts": {
-		"build": "node ../../scripts/clean-dist.mjs && tsc -p tsconfig.build.json && node ../../scripts/normalize-dist-imports.mjs",
+		"build": "node ../../scripts/build-package.mjs",
 		"clean": "git clean -xdf .cache .turbo dist node_modules",
 		"dev": "tsc --watch",
 		"generate": "node ../../scripts/generate-schema-org-package.mjs",

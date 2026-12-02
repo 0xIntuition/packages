@@ -6,8 +6,9 @@
 	"license": "MIT",
 	"type": "module",
 	"sideEffects": false,
-	"main": "./dist/index.js",
-	"types": "./dist/index.d.ts",
+	"main": "./dist/index.cjs",
+	"module": "./dist/index.js",
+	"types": "./dist/index.d.cts",
 	"files": [
 		"dist",
 		"README.md",
@@ -15,14 +16,44 @@
 	],
 	"exports": {
 		".": {
-			"types": "./dist/index.d.ts",
-			"import": "./dist/index.js"
+			"module-sync": {
+				"types": "./dist/index.d.ts",
+				"default": "./dist/index.js"
+			},
+			"import": {
+				"types": "./dist/index.d.ts",
+				"default": "./dist/index.js"
+			},
+			"require": {
+				"types": "./dist/index.d.cts",
+				"default": "./dist/index.cjs"
+			}
 		},
 		"./bytecode": {
-			"types": "./dist/bytecode/index.d.ts",
-			"import": "./dist/bytecode/index.js"
+			"module-sync": {
+				"types": "./dist/bytecode/index.d.ts",
+				"default": "./dist/bytecode/index.js"
+			},
+			"import": {
+				"types": "./dist/bytecode/index.d.ts",
+				"default": "./dist/bytecode/index.js"
+			},
+			"require": {
+				"types": "./dist/bytecode/index.d.cts",
+				"default": "./dist/bytecode/index.cjs"
+			}
 		},
 		"./package.json": "./package.json"
+	},
+	"typesVersions": {
+		"*": {
+			"package.json": [
+				"package.json"
+			],
+			"bytecode": [
+				"dist/bytecode/index.d.cts"
+			]
+		}
 	},
 	"keywords": [
 		"intuition",
@@ -46,7 +77,7 @@
 		"tag": "latest"
 	},
 	"scripts": {
-		"build": "node ../../scripts/clean-dist.mjs && tsc -p tsconfig.build.json && node ../../scripts/normalize-dist-imports.mjs",
+		"build": "node ../../scripts/build-package.mjs",
 		"clean": "git clean -xdf .cache .turbo dist node_modules",
 		"dev": "tsc --watch",
 		"pack:dry-run": "bun run build && npm pack --ignore-scripts --dry-run --json",

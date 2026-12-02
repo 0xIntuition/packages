@@ -2,7 +2,15 @@
 
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import {
+	closeSync,
+	mkdtempSync,
+	openSync,
+	readdirSync,
+	readFileSync,
+	rmSync,
+	writeFileSync,
+} from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -31,6 +39,73 @@ function run(command, args, cwd = tempRoot) {
 		maxBuffer: 1024 * 1024 * 100,
 		stdio: ['ignore', 'pipe', 'pipe'],
 	});
+}
+
+function filesUnder(directory, skip = () => false) {
+	const files = [];
+	for (const entry of readdirSync(directory, { withFileTypes: true })) {
+		const path = resolve(directory, entry.name);
+		if (skip(path)) continue;
+		if (entry.isDirectory()) files.push(...filesUnder(path, skip));
+		else files.push(path);
+	}
+	return files;
+}
+
+/** The cli library is unbundled: viem must stay an import/require in both formats. */
+function assertCliLibraryKeepsViemExternal(cliRoot) {
+	const binDir = resolve(cliRoot, 'dist/bin');
+	const libraryFiles = filesUnder(resolve(cliRoot, 'dist'), (path) => path === binDir);
+	for (const [extension, reference] of [
+		['.js', /from ['"]viem['"]/],
+		['.cjs', /require\(['"]viem['"]\)/],
+	]) {
+		const files = libraryFiles.filter((file) => file.endsWith(extension));
+		assert(files.length > 0, `cli dist has no ${extension} library files`);
+		assert(
+			files.some((file) => reference.test(readFileSync(file, 'utf8'))),
+			`cli ${extension} library must reference viem as an external dependency`
+		);
+		for (const file of files) {
+			assert.doesNotMatch(
+				readFileSync(file, 'utf8'),
+				/node_modules\/viem|function (?:encodeFunctionData|parseAbi|createPublicClient)\(/,
+				`cli library file ${file} bundles viem`
+			);
+		}
+	}
+}
+
+/** publint --strict must be clean for every tarball, and attw for every compiled one. */
+function assertTarballLints(tarballPath, packageName, kind) {
+	const bin = (name) => resolve(repoRoot, 'node_modules/.bin', name);
+	run(bin('publint'), ['run', tarballPath, '--strict'], repoRoot);
+	// Docs-only packages ship no JavaScript or declarations, so attw has nothing to analyze.
+	if (kind !== 'compiled') return;
+	// attw JSON can exceed a pipe buffer before the process exits, so write it to a file.
+	const reportPath = resolve(tempRoot, `${packageName}.attw.json`);
+	const reportFd = openSync(reportPath, 'w');
+	try {
+		execFileSync(bin('attw'), [tarballPath, '--format', 'json'], {
+			cwd: repoRoot,
+			stdio: ['ignore', reportFd, 'pipe'],
+		});
+	} catch (error) {
+		if (error.status !== 1) throw error;
+	} finally {
+		closeSync(reportFd);
+	}
+	const analysis = JSON.parse(readFileSync(reportPath, 'utf8')).analysis;
+	assert(analysis?.types, `${packageName} attw found no TypeScript declarations`);
+	const problems = analysis.problems;
+	assert(Array.isArray(problems), `${packageName} attw report has no problems list`);
+	assert.deepEqual(
+		problems.map(
+			(problem) => `${problem.kind} ${problem.entrypoint ?? ''} ${problem.resolutionKind ?? ''}`
+		),
+		[],
+		`${packageName} attw must report no problems in any resolution mode`
+	);
 }
 
 function packageRoot(packageName) {
@@ -89,12 +164,7 @@ try {
 			run('bun', ['run', 'build'], cwd);
 		}
 		if (packageName === 'cli') {
-			const library = readFileSync(resolve(cwd, 'dist/index.js'), 'utf8');
-			assert.match(library, /import[\s\S]*?from ['"]viem['"]/);
-			assert.doesNotMatch(
-				library,
-				/node_modules\/viem|function (?:encodeFunctionData|parseAbi|createPublicClient)\(/
-			);
+			assertCliLibraryKeepsViemExternal(cwd);
 		}
 		const dryRun = JSON.parse(run('npm', ['pack', '--ignore-scripts', '--dry-run', '--json'], cwd));
 		const packedFiles = new Set(dryRun[0]?.files?.map((entry) => entry.path));
@@ -102,15 +172,11 @@ try {
 			assert(packedFiles.has(filePath), `${packageName} tarball is missing ${filePath}`);
 		}
 		for (const filePath of packedFiles) {
-			if (!packageName.startsWith('atom-')) {
-				assert(
-					!filePath.endsWith('.d.ts.map'),
-					`${packageName} ships an unusable declaration map: ${filePath}`
-				);
-			}
+			assert(!filePath.endsWith('.map'), `${packageName} ships a sourcemap: ${filePath}`);
 			assert(
 				!filePath.startsWith('src/') ||
-					(packageName === 'pipeline-runtime' && /^src\/testing\/golden\/[a-z-]+\.txt$/.test(filePath)),
+					(packageName === 'pipeline-runtime' &&
+						/^src\/testing\/golden\/[a-z-]+\.txt$/.test(filePath)),
 				`${packageName} tarball leaked source file ${filePath}`
 			);
 		}
@@ -121,6 +187,7 @@ try {
 		tarballPackageJsons.set(tarballPackageJson.name, tarballPackageJson);
 		assertNoWorkspaceProtocol(tarballPackageJson, `@0xintuition/${packageName}`);
 		assertInternalDependencyVersions(tarballPackageJson, `@0xintuition/${packageName}`);
+		assertTarballLints(tarballPath, packageName, kind);
 	}
 
 	run('node', [resolve(repoRoot, 'scripts/check-doc-imports.mjs')], repoRoot);
@@ -377,6 +444,21 @@ try {
 	]);
 	assert.deepEqual(bunResult, nodeResult, 'Node and Bun must agree on every consumer result');
 
+	// CommonJS: require() every public specifier and compare export names with import().
+	console.log(
+		run(
+			'node',
+			[
+				resolve(repoRoot, 'scripts/module-format-smoke.cjs'),
+				'--consumer',
+				tempRoot,
+				'--expected',
+				resolve(repoRoot, 'scripts/module-format-expected-failures.json'),
+			],
+			repoRoot
+		).trim()
+	);
+
 	// Resolve declarations from packed artifacts, without repository aliases or
 	// skipLibCheck hiding missing declaration dependencies.
 	writeFileSync(
@@ -446,6 +528,51 @@ try {
 		'NodeNext',
 		'consumer.ts',
 	]);
+
+	// The same declarations through the CommonJS (.d.cts) and node10 (typesVersions) paths.
+	const commonJsConsumer = `
+		import { buildIidAnchor } from '@0xintuition/primitives/anchor';
+		import { CircuitBreaker } from '@0xintuition/pipeline-runtime/circuit-breaker';
+		import { RequestSlotTimeoutError } from '@0xintuition/pipeline-runtime/request-slot';
+		import { multivaultPrepareDepositTx } from '@0xintuition/sdk/actions';
+		import { buildMultiVaultDepositPlan } from '@0xintuition/cli';
+		import { parseAtom } from '@0xintuition/atom-parser/parse';
+		import { createProcessingRuntime } from '@0xintuition/atom-runtime';
+		import { ethereumAccount } from '@0xintuition/classifications/ethereum-account';
+		import { musicRecordingCreationProfile } from '@0xintuition/classifications/creation/music-recording';
+		import { follow } from '@0xintuition/predicates/follow';
+		import { schemaOrgBook } from '@0xintuition/schema-org/Book';
+		const anchor = buildIidAnchor('music-recording', { isrc: 'USRC17607839' });
+		const breaker: CircuitBreaker = new CircuitBreaker({ name: 'typed', failureThreshold: 1, resetAfterMs: 10 });
+		const isError: boolean = new RequestSlotTimeoutError(false) instanceof Error;
+		type SdkPlan = Awaited<ReturnType<typeof multivaultPrepareDepositTx>>;
+		type CliPlan = ReturnType<typeof buildMultiVaultDepositPlan>;
+		const parsed: Promise<{ kind: string }> = parseAtom('hello', { remoteFetch: false });
+		type Runtime = ReturnType<typeof createProcessingRuntime>;
+		const names: string[] = [ethereumAccount.type, musicRecordingCreationProfile.classification.slug, follow.name, schemaOrgBook.name];
+		export { anchor, breaker, isError, parsed, names };
+	`;
+	writeFileSync(resolve(tempRoot, 'consumer-cjs.cts'), commonJsConsumer);
+	writeFileSync(resolve(tempRoot, 'consumer-node10.ts'), commonJsConsumer);
+	// node10 projects need esModuleInterop for zod's own .d.cts files (tsc --init enables it).
+	for (const [file, moduleKind, resolution, extra] of [
+		['consumer-cjs.cts', 'NodeNext', 'NodeNext', []],
+		['consumer-node10.ts', 'CommonJS', 'Node10', ['--esModuleInterop']],
+	]) {
+		run('node', [
+			resolve(tempRoot, 'node_modules/typescript/bin/tsc'),
+			'--noEmit',
+			'--strict',
+			...extra,
+			'--target',
+			'ES2022',
+			'--module',
+			moduleKind,
+			'--moduleResolution',
+			resolution,
+			file,
+		]);
+	}
 
 	// wagmi's published declarations fail standalone checking under this peer
 	// matrix, independently of our packages. Keep the core/IID check above

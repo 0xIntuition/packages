@@ -30,7 +30,9 @@
 		"protocol:check-artifacts": "node scripts/sync-protocol-artifacts.mjs --check",
 		"protocol:sync-artifacts:test": "node --experimental-vm-modules --test scripts/sync-protocol-artifacts.test.mjs",
 		"predicates:check-generated": "node scripts/check-predicate-generation.mjs",
-		"registry:check": "node scripts/package-registry.mjs",
+		"registry:check": "node scripts/package-registry.mjs && node scripts/check-package-exports.mjs",
+		"exports:check": "node scripts/check-package-exports.mjs --dist",
+		"exports:write": "node scripts/check-package-exports.mjs --write",
 		"pack:dry-run": "node scripts/pack-dry-run.mjs",
 		"smoke:tarballs": "node scripts/smoke-tarballs.mjs",
 		"guard:supply-chain": "node scripts/guard-supply-chain-policy.mjs",
@@ -66,12 +68,15 @@
 	},
 	"devDependencies": {
 		"@0xintuition/contracts-v2": "1.1.0-alpha.1",
+		"@0xintuition/contracts-v2-periphery": "1.1.0-alpha.0",
+		"@arethetypeswrong/cli": "0.18.5",
 		"@biomejs/biome": "catalog:",
 		"@types/bun": "catalog:",
+		"publint": "0.3.25",
+		"tsdown": "0.23.7",
 		"turbo": "catalog:",
 		"typescript": "catalog:",
-		"vitest": "catalog:",
-		"@0xintuition/contracts-v2-periphery": "1.1.0-alpha.0"
+		"vitest": "catalog:"
 	},
 	"engines": {
 		"node": ">=20"

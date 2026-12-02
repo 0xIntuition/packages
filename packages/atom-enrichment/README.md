@@ -1,6 +1,6 @@
 # @0xintuition/atom-enrichment
 
-Composable enrichment engine, provider adapters, field extraction, and cache contracts for classified atoms. Published as typed ESM for Node.js 20+ and Bun.
+Composable enrichment engine, provider adapters, field extraction, and cache contracts for classified atoms. Published as typed ESM and CommonJS for Node.js 20+ and Bun.
 
 ```sh
 npm install @0xintuition/atom-enrichment
@@ -67,4 +67,4 @@ bun run check
 bun run pack:dry-run
 ```
 
-Tests inject provider responses and run without live credentials. Builds emit JavaScript and declarations under `dist`, normalize ESM import extensions, and preserve every documented subpath export. `test:node` builds the package and executes the public testing entry point in Node.
+Tests inject provider responses and run without live credentials. Builds emit ESM (`.js`, `.d.ts`) and CommonJS (`.cjs`, `.d.cts`) output under `dist` and preserve every documented subpath export. `test:node` builds the package and executes the public testing entry point in Node.

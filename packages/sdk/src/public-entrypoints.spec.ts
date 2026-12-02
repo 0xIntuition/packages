@@ -15,6 +15,7 @@ const packageJson = JSON.parse(
 	version: string;
 	private: boolean;
 	main: string;
+	module: string;
 	types: string;
 	files: string[];
 	exports: Record<string, unknown>;
@@ -23,8 +24,9 @@ const packageJson = JSON.parse(
 };
 
 const distEntry = (path: string) => ({
-	types: `./dist/${path}.d.ts`,
-	import: `./dist/${path}.js`,
+	'module-sync': { types: `./dist/${path}.d.ts`, default: `./dist/${path}.js` },
+	import: { types: `./dist/${path}.d.ts`, default: `./dist/${path}.js` },
+	require: { types: `./dist/${path}.d.cts`, default: `./dist/${path}.cjs` },
 });
 
 describe('@0xintuition/sdk package manifest', () => {
@@ -35,8 +37,9 @@ describe('@0xintuition/sdk package manifest', () => {
 	});
 
 	it('defines the documented package export map over built entrypoints', () => {
-		expect(packageJson.main).toBe('./dist/index.js');
-		expect(packageJson.types).toBe('./dist/index.d.ts');
+		expect(packageJson.main).toBe('./dist/index.cjs');
+		expect(packageJson.module).toBe('./dist/index.js');
+		expect(packageJson.types).toBe('./dist/index.d.cts');
 		expect(packageJson.files).toEqual(['dist', 'README.md', 'LICENSE', 'docs']);
 		expect(packageJson.exports).toMatchObject({
 			'.': distEntry('index'),

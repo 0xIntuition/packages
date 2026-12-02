@@ -435,7 +435,9 @@ describe('Wikidata provider-id bridge', () => {
 		atom.metadata = { ...atom.metadata, platform: 'tmdb', provider: 'tmdb' };
 
 		const bridge = createWikidataIdentityBridge({
-			timeoutMs: 10,
+			// The EntityData body read never settles, so this deadline always ends the lookup. It must
+			// outlast the search hop on a loaded CI runner, or it fires before EntityData is dialled.
+			timeoutMs: 200,
 			requestSlot: unspacedRequestSlot(),
 			fetch: createPinAwareFetch(async (input, init) => {
 				const url = new URL(String(input));
@@ -474,7 +476,7 @@ describe('Wikidata provider-id bridge', () => {
 		const result = await Promise.race([
 			bridge(directTmdbResult),
 			new Promise<typeof timeoutMarker>((resolve) => {
-				setTimeout(() => resolve(timeoutMarker), 250);
+				setTimeout(() => resolve(timeoutMarker), 2_000);
 			}),
 		]);
 

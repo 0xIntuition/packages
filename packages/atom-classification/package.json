@@ -4,206 +4,847 @@
 	"type": "module",
 	"exports": {
 		".": {
-			"types": "./dist/index.d.ts",
-			"import": "./dist/index.js"
+			"module-sync": {
+				"types": "./dist/index.d.ts",
+				"default": "./dist/index.js"
+			},
+			"import": {
+				"types": "./dist/index.d.ts",
+				"default": "./dist/index.js"
+			},
+			"require": {
+				"types": "./dist/index.d.cts",
+				"default": "./dist/index.cjs"
+			}
 		},
 		"./ai": {
-			"types": "./dist/ai.d.ts",
-			"import": "./dist/ai.js"
+			"module-sync": {
+				"types": "./dist/ai.d.ts",
+				"default": "./dist/ai.js"
+			},
+			"import": {
+				"types": "./dist/ai.d.ts",
+				"default": "./dist/ai.js"
+			},
+			"require": {
+				"types": "./dist/ai.d.cts",
+				"default": "./dist/ai.cjs"
+			}
 		},
 		"./cache": {
-			"types": "./dist/cache.d.ts",
-			"import": "./dist/cache.js"
+			"module-sync": {
+				"types": "./dist/cache.d.ts",
+				"default": "./dist/cache.js"
+			},
+			"import": {
+				"types": "./dist/cache.d.ts",
+				"default": "./dist/cache.js"
+			},
+			"require": {
+				"types": "./dist/cache.d.cts",
+				"default": "./dist/cache.cjs"
+			}
 		},
 		"./client": {
-			"types": "./dist/client.d.ts",
-			"import": "./dist/client.js"
+			"module-sync": {
+				"types": "./dist/client.d.ts",
+				"default": "./dist/client.js"
+			},
+			"import": {
+				"types": "./dist/client.d.ts",
+				"default": "./dist/client.js"
+			},
+			"require": {
+				"types": "./dist/client.d.cts",
+				"default": "./dist/client.cjs"
+			}
 		},
 		"./engine": {
-			"types": "./dist/engine.d.ts",
-			"import": "./dist/engine.js"
+			"module-sync": {
+				"types": "./dist/engine.d.ts",
+				"default": "./dist/engine.js"
+			},
+			"import": {
+				"types": "./dist/engine.d.ts",
+				"default": "./dist/engine.js"
+			},
+			"require": {
+				"types": "./dist/engine.d.cts",
+				"default": "./dist/engine.cjs"
+			}
 		},
 		"./plugin-factories": {
-			"types": "./dist/plugins/index.d.ts",
-			"import": "./dist/plugins/index.js"
+			"module-sync": {
+				"types": "./dist/plugins/index.d.ts",
+				"default": "./dist/plugins/index.js"
+			},
+			"import": {
+				"types": "./dist/plugins/index.d.ts",
+				"default": "./dist/plugins/index.js"
+			},
+			"require": {
+				"types": "./dist/plugins/index.d.cts",
+				"default": "./dist/plugins/index.cjs"
+			}
 		},
 		"./plugins": {
-			"types": "./dist/plugins.d.ts",
-			"import": "./dist/plugins.js"
+			"module-sync": {
+				"types": "./dist/plugins.d.ts",
+				"default": "./dist/plugins.js"
+			},
+			"import": {
+				"types": "./dist/plugins.d.ts",
+				"default": "./dist/plugins.js"
+			},
+			"require": {
+				"types": "./dist/plugins.d.cts",
+				"default": "./dist/plugins.cjs"
+			}
 		},
 		"./plugins/amazon": {
-			"types": "./dist/plugins/amazon/index.d.ts",
-			"import": "./dist/plugins/amazon/index.js"
+			"module-sync": {
+				"types": "./dist/plugins/amazon/index.d.ts",
+				"default": "./dist/plugins/amazon/index.js"
+			},
+			"import": {
+				"types": "./dist/plugins/amazon/index.d.ts",
+				"default": "./dist/plugins/amazon/index.js"
+			},
+			"require": {
+				"types": "./dist/plugins/amazon/index.d.cts",
+				"default": "./dist/plugins/amazon/index.cjs"
+			}
 		},
 		"./plugins/default-url": {
-			"types": "./dist/plugins/default-url/index.d.ts",
-			"import": "./dist/plugins/default-url/index.js"
+			"module-sync": {
+				"types": "./dist/plugins/default-url/index.d.ts",
+				"default": "./dist/plugins/default-url/index.js"
+			},
+			"import": {
+				"types": "./dist/plugins/default-url/index.d.ts",
+				"default": "./dist/plugins/default-url/index.js"
+			},
+			"require": {
+				"types": "./dist/plugins/default-url/index.d.cts",
+				"default": "./dist/plugins/default-url/index.cjs"
+			}
 		},
 		"./plugins/etherscan": {
-			"types": "./dist/plugins/etherscan/index.d.ts",
-			"import": "./dist/plugins/etherscan/index.js"
+			"module-sync": {
+				"types": "./dist/plugins/etherscan/index.d.ts",
+				"default": "./dist/plugins/etherscan/index.js"
+			},
+			"import": {
+				"types": "./dist/plugins/etherscan/index.d.ts",
+				"default": "./dist/plugins/etherscan/index.js"
+			},
+			"require": {
+				"types": "./dist/plugins/etherscan/index.d.cts",
+				"default": "./dist/plugins/etherscan/index.cjs"
+			}
 		},
 		"./plugins/ethereum": {
-			"types": "./dist/plugins/ethereum/index.d.ts",
-			"import": "./dist/plugins/ethereum/index.js"
+			"module-sync": {
+				"types": "./dist/plugins/ethereum/index.d.ts",
+				"default": "./dist/plugins/ethereum/index.js"
+			},
+			"import": {
+				"types": "./dist/plugins/ethereum/index.d.ts",
+				"default": "./dist/plugins/ethereum/index.js"
+			},
+			"require": {
+				"types": "./dist/plugins/ethereum/index.d.cts",
+				"default": "./dist/plugins/ethereum/index.cjs"
+			}
 		},
 		"./plugins/github": {
-			"types": "./dist/plugins/github/index.d.ts",
-			"import": "./dist/plugins/github/index.js"
+			"module-sync": {
+				"types": "./dist/plugins/github/index.d.ts",
+				"default": "./dist/plugins/github/index.js"
+			},
+			"import": {
+				"types": "./dist/plugins/github/index.d.ts",
+				"default": "./dist/plugins/github/index.js"
+			},
+			"require": {
+				"types": "./dist/plugins/github/index.d.cts",
+				"default": "./dist/plugins/github/index.cjs"
+			}
 		},
 		"./plugins/imdb": {
-			"types": "./dist/plugins/imdb/index.d.ts",
-			"import": "./dist/plugins/imdb/index.js"
+			"module-sync": {
+				"types": "./dist/plugins/imdb/index.d.ts",
+				"default": "./dist/plugins/imdb/index.js"
+			},
+			"import": {
+				"types": "./dist/plugins/imdb/index.d.ts",
+				"default": "./dist/plugins/imdb/index.js"
+			},
+			"require": {
+				"types": "./dist/plugins/imdb/index.d.cts",
+				"default": "./dist/plugins/imdb/index.cjs"
+			}
 		},
 		"./plugins/instagram": {
-			"types": "./dist/plugins/instagram/index.d.ts",
-			"import": "./dist/plugins/instagram/index.js"
+			"module-sync": {
+				"types": "./dist/plugins/instagram/index.d.ts",
+				"default": "./dist/plugins/instagram/index.js"
+			},
+			"import": {
+				"types": "./dist/plugins/instagram/index.d.ts",
+				"default": "./dist/plugins/instagram/index.js"
+			},
+			"require": {
+				"types": "./dist/plugins/instagram/index.d.cts",
+				"default": "./dist/plugins/instagram/index.cjs"
+			}
 		},
 		"./plugins/isbn": {
-			"types": "./dist/plugins/isbn/index.d.ts",
-			"import": "./dist/plugins/isbn/index.js"
+			"module-sync": {
+				"types": "./dist/plugins/isbn/index.d.ts",
+				"default": "./dist/plugins/isbn/index.js"
+			},
+			"import": {
+				"types": "./dist/plugins/isbn/index.d.ts",
+				"default": "./dist/plugins/isbn/index.js"
+			},
+			"require": {
+				"types": "./dist/plugins/isbn/index.d.cts",
+				"default": "./dist/plugins/isbn/index.cjs"
+			}
 		},
 		"./plugins/lexical": {
-			"types": "./dist/plugins/lexical/index.d.ts",
-			"import": "./dist/plugins/lexical/index.js"
+			"module-sync": {
+				"types": "./dist/plugins/lexical/index.d.ts",
+				"default": "./dist/plugins/lexical/index.js"
+			},
+			"import": {
+				"types": "./dist/plugins/lexical/index.d.ts",
+				"default": "./dist/plugins/lexical/index.js"
+			},
+			"require": {
+				"types": "./dist/plugins/lexical/index.d.cts",
+				"default": "./dist/plugins/lexical/index.cjs"
+			}
 		},
 		"./plugins/plain-text": {
-			"types": "./dist/plugins/plain-text/index.d.ts",
-			"import": "./dist/plugins/plain-text/index.js"
+			"module-sync": {
+				"types": "./dist/plugins/plain-text/index.d.ts",
+				"default": "./dist/plugins/plain-text/index.js"
+			},
+			"import": {
+				"types": "./dist/plugins/plain-text/index.d.ts",
+				"default": "./dist/plugins/plain-text/index.js"
+			},
+			"require": {
+				"types": "./dist/plugins/plain-text/index.d.cts",
+				"default": "./dist/plugins/plain-text/index.cjs"
+			}
 		},
 		"./plugins/spotify": {
-			"types": "./dist/plugins/spotify/index.d.ts",
-			"import": "./dist/plugins/spotify/index.js"
+			"module-sync": {
+				"types": "./dist/plugins/spotify/index.d.ts",
+				"default": "./dist/plugins/spotify/index.js"
+			},
+			"import": {
+				"types": "./dist/plugins/spotify/index.d.ts",
+				"default": "./dist/plugins/spotify/index.js"
+			},
+			"require": {
+				"types": "./dist/plugins/spotify/index.d.cts",
+				"default": "./dist/plugins/spotify/index.cjs"
+			}
 		},
 		"./plugins/tiktok": {
-			"types": "./dist/plugins/tiktok/index.d.ts",
-			"import": "./dist/plugins/tiktok/index.js"
+			"module-sync": {
+				"types": "./dist/plugins/tiktok/index.d.ts",
+				"default": "./dist/plugins/tiktok/index.js"
+			},
+			"import": {
+				"types": "./dist/plugins/tiktok/index.d.ts",
+				"default": "./dist/plugins/tiktok/index.js"
+			},
+			"require": {
+				"types": "./dist/plugins/tiktok/index.d.cts",
+				"default": "./dist/plugins/tiktok/index.cjs"
+			}
 		},
 		"./plugins/tmdb": {
-			"types": "./dist/plugins/tmdb/index.d.ts",
-			"import": "./dist/plugins/tmdb/index.js"
+			"module-sync": {
+				"types": "./dist/plugins/tmdb/index.d.ts",
+				"default": "./dist/plugins/tmdb/index.js"
+			},
+			"import": {
+				"types": "./dist/plugins/tmdb/index.d.ts",
+				"default": "./dist/plugins/tmdb/index.js"
+			},
+			"require": {
+				"types": "./dist/plugins/tmdb/index.d.cts",
+				"default": "./dist/plugins/tmdb/index.cjs"
+			}
 		},
 		"./plugins/type-profiles": {
-			"types": "./dist/plugins/type-profiles/index.d.ts",
-			"import": "./dist/plugins/type-profiles/index.js"
+			"module-sync": {
+				"types": "./dist/plugins/type-profiles/index.d.ts",
+				"default": "./dist/plugins/type-profiles/index.js"
+			},
+			"import": {
+				"types": "./dist/plugins/type-profiles/index.d.ts",
+				"default": "./dist/plugins/type-profiles/index.js"
+			},
+			"require": {
+				"types": "./dist/plugins/type-profiles/index.d.cts",
+				"default": "./dist/plugins/type-profiles/index.cjs"
+			}
 		},
 		"./plugins/wikipedia": {
-			"types": "./dist/plugins/wikipedia/index.d.ts",
-			"import": "./dist/plugins/wikipedia/index.js"
+			"module-sync": {
+				"types": "./dist/plugins/wikipedia/index.d.ts",
+				"default": "./dist/plugins/wikipedia/index.js"
+			},
+			"import": {
+				"types": "./dist/plugins/wikipedia/index.d.ts",
+				"default": "./dist/plugins/wikipedia/index.js"
+			},
+			"require": {
+				"types": "./dist/plugins/wikipedia/index.d.cts",
+				"default": "./dist/plugins/wikipedia/index.cjs"
+			}
 		},
 		"./plugins/x": {
-			"types": "./dist/plugins/x/index.d.ts",
-			"import": "./dist/plugins/x/index.js"
+			"module-sync": {
+				"types": "./dist/plugins/x/index.d.ts",
+				"default": "./dist/plugins/x/index.js"
+			},
+			"import": {
+				"types": "./dist/plugins/x/index.d.ts",
+				"default": "./dist/plugins/x/index.js"
+			},
+			"require": {
+				"types": "./dist/plugins/x/index.d.cts",
+				"default": "./dist/plugins/x/index.cjs"
+			}
 		},
 		"./plugins/youtube": {
-			"types": "./dist/plugins/youtube/index.d.ts",
-			"import": "./dist/plugins/youtube/index.js"
+			"module-sync": {
+				"types": "./dist/plugins/youtube/index.d.ts",
+				"default": "./dist/plugins/youtube/index.js"
+			},
+			"import": {
+				"types": "./dist/plugins/youtube/index.d.ts",
+				"default": "./dist/plugins/youtube/index.js"
+			},
+			"require": {
+				"types": "./dist/plugins/youtube/index.d.cts",
+				"default": "./dist/plugins/youtube/index.cjs"
+			}
 		},
 		"./presets": {
-			"types": "./dist/presets/index.d.ts",
-			"import": "./dist/presets/index.js"
+			"module-sync": {
+				"types": "./dist/presets/index.d.ts",
+				"default": "./dist/presets/index.js"
+			},
+			"import": {
+				"types": "./dist/presets/index.d.ts",
+				"default": "./dist/presets/index.js"
+			},
+			"require": {
+				"types": "./dist/presets/index.d.cts",
+				"default": "./dist/presets/index.cjs"
+			}
 		},
 		"./server": {
-			"types": "./dist/server.d.ts",
-			"import": "./dist/server.js"
+			"module-sync": {
+				"types": "./dist/server.d.ts",
+				"default": "./dist/server.js"
+			},
+			"import": {
+				"types": "./dist/server.d.ts",
+				"default": "./dist/server.js"
+			},
+			"require": {
+				"types": "./dist/server.d.cts",
+				"default": "./dist/server.cjs"
+			}
 		},
 		"./type-registry": {
-			"types": "./dist/type-registry.d.ts",
-			"import": "./dist/type-registry.js"
+			"module-sync": {
+				"types": "./dist/type-registry.d.ts",
+				"default": "./dist/type-registry.js"
+			},
+			"import": {
+				"types": "./dist/type-registry.d.ts",
+				"default": "./dist/type-registry.js"
+			},
+			"require": {
+				"types": "./dist/type-registry.d.cts",
+				"default": "./dist/type-registry.cjs"
+			}
 		},
 		"./types": {
-			"types": "./dist/types.d.ts",
-			"import": "./dist/types.js"
+			"module-sync": {
+				"types": "./dist/types.d.ts",
+				"default": "./dist/types.js"
+			},
+			"import": {
+				"types": "./dist/types.d.ts",
+				"default": "./dist/types.js"
+			},
+			"require": {
+				"types": "./dist/types.d.cts",
+				"default": "./dist/types.cjs"
+			}
 		},
 		"./package.json": "./package.json",
 		"./testing": {
-			"types": "./dist/testing.d.ts",
-			"import": "./dist/testing.js"
+			"module-sync": {
+				"types": "./dist/testing.d.ts",
+				"default": "./dist/testing.js"
+			},
+			"import": {
+				"types": "./dist/testing.d.ts",
+				"default": "./dist/testing.js"
+			},
+			"require": {
+				"types": "./dist/testing.d.cts",
+				"default": "./dist/testing.cjs"
+			}
 		},
 		"./plugins/coingecko": {
-			"types": "./dist/plugins/coingecko/index.d.ts",
-			"import": "./dist/plugins/coingecko/index.js"
+			"module-sync": {
+				"types": "./dist/plugins/coingecko/index.d.ts",
+				"default": "./dist/plugins/coingecko/index.js"
+			},
+			"import": {
+				"types": "./dist/plugins/coingecko/index.d.ts",
+				"default": "./dist/plugins/coingecko/index.js"
+			},
+			"require": {
+				"types": "./dist/plugins/coingecko/index.d.cts",
+				"default": "./dist/plugins/coingecko/index.cjs"
+			}
 		},
 		"./plugins/coinmarketcap": {
-			"types": "./dist/plugins/coinmarketcap/index.d.ts",
-			"import": "./dist/plugins/coinmarketcap/index.js"
+			"module-sync": {
+				"types": "./dist/plugins/coinmarketcap/index.d.ts",
+				"default": "./dist/plugins/coinmarketcap/index.js"
+			},
+			"import": {
+				"types": "./dist/plugins/coinmarketcap/index.d.ts",
+				"default": "./dist/plugins/coinmarketcap/index.js"
+			},
+			"require": {
+				"types": "./dist/plugins/coinmarketcap/index.d.cts",
+				"default": "./dist/plugins/coinmarketcap/index.cjs"
+			}
 		},
 		"./plugins/etsy": {
-			"types": "./dist/plugins/etsy/index.d.ts",
-			"import": "./dist/plugins/etsy/index.js"
+			"module-sync": {
+				"types": "./dist/plugins/etsy/index.d.ts",
+				"default": "./dist/plugins/etsy/index.js"
+			},
+			"import": {
+				"types": "./dist/plugins/etsy/index.d.ts",
+				"default": "./dist/plugins/etsy/index.js"
+			},
+			"require": {
+				"types": "./dist/plugins/etsy/index.d.cts",
+				"default": "./dist/plugins/etsy/index.cjs"
+			}
 		},
 		"./plugins/goodreads": {
-			"types": "./dist/plugins/goodreads/index.d.ts",
-			"import": "./dist/plugins/goodreads/index.js"
+			"module-sync": {
+				"types": "./dist/plugins/goodreads/index.d.ts",
+				"default": "./dist/plugins/goodreads/index.js"
+			},
+			"import": {
+				"types": "./dist/plugins/goodreads/index.d.ts",
+				"default": "./dist/plugins/goodreads/index.js"
+			},
+			"require": {
+				"types": "./dist/plugins/goodreads/index.d.cts",
+				"default": "./dist/plugins/goodreads/index.cjs"
+			}
 		},
 		"./plugins/int": {
-			"types": "./dist/plugins/int/index.d.ts",
-			"import": "./dist/plugins/int/index.js"
+			"module-sync": {
+				"types": "./dist/plugins/int/index.d.ts",
+				"default": "./dist/plugins/int/index.js"
+			},
+			"import": {
+				"types": "./dist/plugins/int/index.d.ts",
+				"default": "./dist/plugins/int/index.js"
+			},
+			"require": {
+				"types": "./dist/plugins/int/index.d.cts",
+				"default": "./dist/plugins/int/index.cjs"
+			}
 		},
 		"./plugins/letterboxd": {
-			"types": "./dist/plugins/letterboxd/index.d.ts",
-			"import": "./dist/plugins/letterboxd/index.js"
+			"module-sync": {
+				"types": "./dist/plugins/letterboxd/index.d.ts",
+				"default": "./dist/plugins/letterboxd/index.js"
+			},
+			"import": {
+				"types": "./dist/plugins/letterboxd/index.d.ts",
+				"default": "./dist/plugins/letterboxd/index.js"
+			},
+			"require": {
+				"types": "./dist/plugins/letterboxd/index.d.cts",
+				"default": "./dist/plugins/letterboxd/index.cjs"
+			}
 		},
 		"./plugins/openlibrary": {
-			"types": "./dist/plugins/openlibrary/index.d.ts",
-			"import": "./dist/plugins/openlibrary/index.js"
+			"module-sync": {
+				"types": "./dist/plugins/openlibrary/index.d.ts",
+				"default": "./dist/plugins/openlibrary/index.js"
+			},
+			"import": {
+				"types": "./dist/plugins/openlibrary/index.d.ts",
+				"default": "./dist/plugins/openlibrary/index.js"
+			},
+			"require": {
+				"types": "./dist/plugins/openlibrary/index.d.cts",
+				"default": "./dist/plugins/openlibrary/index.cjs"
+			}
 		},
 		"./plugins/places": {
-			"types": "./dist/plugins/places/index.d.ts",
-			"import": "./dist/plugins/places/index.js"
+			"module-sync": {
+				"types": "./dist/plugins/places/index.d.ts",
+				"default": "./dist/plugins/places/index.js"
+			},
+			"import": {
+				"types": "./dist/plugins/places/index.d.ts",
+				"default": "./dist/plugins/places/index.js"
+			},
+			"require": {
+				"types": "./dist/plugins/places/index.d.cts",
+				"default": "./dist/plugins/places/index.cjs"
+			}
 		},
 		"./plugins/shopify": {
-			"types": "./dist/plugins/shopify/index.d.ts",
-			"import": "./dist/plugins/shopify/index.js"
+			"module-sync": {
+				"types": "./dist/plugins/shopify/index.d.ts",
+				"default": "./dist/plugins/shopify/index.js"
+			},
+			"import": {
+				"types": "./dist/plugins/shopify/index.d.ts",
+				"default": "./dist/plugins/shopify/index.js"
+			},
+			"require": {
+				"types": "./dist/plugins/shopify/index.d.cts",
+				"default": "./dist/plugins/shopify/index.cjs"
+			}
 		},
 		"./plugins/steam": {
-			"types": "./dist/plugins/steam/index.d.ts",
-			"import": "./dist/plugins/steam/index.js"
+			"module-sync": {
+				"types": "./dist/plugins/steam/index.d.ts",
+				"default": "./dist/plugins/steam/index.js"
+			},
+			"import": {
+				"types": "./dist/plugins/steam/index.d.ts",
+				"default": "./dist/plugins/steam/index.js"
+			},
+			"require": {
+				"types": "./dist/plugins/steam/index.d.cts",
+				"default": "./dist/plugins/steam/index.cjs"
+			}
 		},
 		"./plugins/wikidata": {
-			"types": "./dist/plugins/wikidata/index.d.ts",
-			"import": "./dist/plugins/wikidata/index.js"
+			"module-sync": {
+				"types": "./dist/plugins/wikidata/index.d.ts",
+				"default": "./dist/plugins/wikidata/index.js"
+			},
+			"import": {
+				"types": "./dist/plugins/wikidata/index.d.ts",
+				"default": "./dist/plugins/wikidata/index.js"
+			},
+			"require": {
+				"types": "./dist/plugins/wikidata/index.d.cts",
+				"default": "./dist/plugins/wikidata/index.cjs"
+			}
 		},
 		"./artifact-types": {
-			"types": "./dist/artifact-types.d.ts",
-			"import": "./dist/artifact-types.js"
+			"module-sync": {
+				"types": "./dist/artifact-types.d.ts",
+				"default": "./dist/artifact-types.js"
+			},
+			"import": {
+				"types": "./dist/artifact-types.d.ts",
+				"default": "./dist/artifact-types.js"
+			},
+			"require": {
+				"types": "./dist/artifact-types.d.cts",
+				"default": "./dist/artifact-types.cjs"
+			}
 		},
 		"./plugin-api": {
-			"types": "./dist/plugin-api.d.ts",
-			"import": "./dist/plugin-api.js"
+			"module-sync": {
+				"types": "./dist/plugin-api.d.ts",
+				"default": "./dist/plugin-api.js"
+			},
+			"import": {
+				"types": "./dist/plugin-api.d.ts",
+				"default": "./dist/plugin-api.js"
+			},
+			"require": {
+				"types": "./dist/plugin-api.d.cts",
+				"default": "./dist/plugin-api.cjs"
+			}
 		},
 		"./outcome": {
-			"types": "./dist/outcome.d.ts",
-			"import": "./dist/outcome.js"
+			"module-sync": {
+				"types": "./dist/outcome.d.ts",
+				"default": "./dist/outcome.js"
+			},
+			"import": {
+				"types": "./dist/outcome.d.ts",
+				"default": "./dist/outcome.js"
+			},
+			"require": {
+				"types": "./dist/outcome.d.cts",
+				"default": "./dist/outcome.cjs"
+			}
 		},
 		"./identifier-rung-projection": {
-			"types": "./dist/identifier-rung-projection.d.ts",
-			"import": "./dist/identifier-rung-projection.js"
+			"module-sync": {
+				"types": "./dist/identifier-rung-projection.d.ts",
+				"default": "./dist/identifier-rung-projection.js"
+			},
+			"import": {
+				"types": "./dist/identifier-rung-projection.d.ts",
+				"default": "./dist/identifier-rung-projection.js"
+			},
+			"require": {
+				"types": "./dist/identifier-rung-projection.d.cts",
+				"default": "./dist/identifier-rung-projection.cjs"
+			}
 		},
 		"./url-hygiene": {
-			"types": "./dist/url-hygiene.d.ts",
-			"import": "./dist/url-hygiene.js"
+			"module-sync": {
+				"types": "./dist/url-hygiene.d.ts",
+				"default": "./dist/url-hygiene.js"
+			},
+			"import": {
+				"types": "./dist/url-hygiene.d.ts",
+				"default": "./dist/url-hygiene.js"
+			},
+			"require": {
+				"types": "./dist/url-hygiene.d.cts",
+				"default": "./dist/url-hygiene.cjs"
+			}
 		},
 		"./ssrf": {
-			"types": "./dist/ssrf.d.ts",
-			"import": "./dist/ssrf.js"
+			"module-sync": {
+				"types": "./dist/ssrf.d.ts",
+				"default": "./dist/ssrf.js"
+			},
+			"import": {
+				"types": "./dist/ssrf.d.ts",
+				"default": "./dist/ssrf.js"
+			},
+			"require": {
+				"types": "./dist/ssrf.d.cts",
+				"default": "./dist/ssrf.cjs"
+			}
 		},
 		"./ssrf-guard": {
-			"types": "./dist/ssrf-guard.d.ts",
-			"import": "./dist/ssrf-guard.js"
+			"module-sync": {
+				"types": "./dist/ssrf-guard.d.ts",
+				"default": "./dist/ssrf-guard.js"
+			},
+			"import": {
+				"types": "./dist/ssrf-guard.d.ts",
+				"default": "./dist/ssrf-guard.js"
+			},
+			"require": {
+				"types": "./dist/ssrf-guard.d.cts",
+				"default": "./dist/ssrf-guard.cjs"
+			}
 		},
 		"./provider-metrics-contract": {
-			"types": "./dist/provider-metrics-contract.d.ts",
-			"import": "./dist/provider-metrics-contract.js"
+			"module-sync": {
+				"types": "./dist/provider-metrics-contract.d.ts",
+				"default": "./dist/provider-metrics-contract.js"
+			},
+			"import": {
+				"types": "./dist/provider-metrics-contract.d.ts",
+				"default": "./dist/provider-metrics-contract.js"
+			},
+			"require": {
+				"types": "./dist/provider-metrics-contract.d.cts",
+				"default": "./dist/provider-metrics-contract.cjs"
+			}
 		},
 		"./adapters/upstash": {
-			"types": "./dist/adapters/upstash.d.ts",
-			"import": "./dist/adapters/upstash.js"
+			"module-sync": {
+				"types": "./dist/adapters/upstash.d.ts",
+				"default": "./dist/adapters/upstash.js"
+			},
+			"import": {
+				"types": "./dist/adapters/upstash.d.ts",
+				"default": "./dist/adapters/upstash.js"
+			},
+			"require": {
+				"types": "./dist/adapters/upstash.d.cts",
+				"default": "./dist/adapters/upstash.cjs"
+			}
+		}
+	},
+	"typesVersions": {
+		"*": {
+			"package.json": [
+				"package.json"
+			],
+			"ai": [
+				"dist/ai.d.cts"
+			],
+			"cache": [
+				"dist/cache.d.cts"
+			],
+			"client": [
+				"dist/client.d.cts"
+			],
+			"engine": [
+				"dist/engine.d.cts"
+			],
+			"plugin-factories": [
+				"dist/plugins/index.d.cts"
+			],
+			"plugins": [
+				"dist/plugins.d.cts"
+			],
+			"plugins/amazon": [
+				"dist/plugins/amazon/index.d.cts"
+			],
+			"plugins/default-url": [
+				"dist/plugins/default-url/index.d.cts"
+			],
+			"plugins/etherscan": [
+				"dist/plugins/etherscan/index.d.cts"
+			],
+			"plugins/ethereum": [
+				"dist/plugins/ethereum/index.d.cts"
+			],
+			"plugins/github": [
+				"dist/plugins/github/index.d.cts"
+			],
+			"plugins/imdb": [
+				"dist/plugins/imdb/index.d.cts"
+			],
+			"plugins/instagram": [
+				"dist/plugins/instagram/index.d.cts"
+			],
+			"plugins/isbn": [
+				"dist/plugins/isbn/index.d.cts"
+			],
+			"plugins/lexical": [
+				"dist/plugins/lexical/index.d.cts"
+			],
+			"plugins/plain-text": [
+				"dist/plugins/plain-text/index.d.cts"
+			],
+			"plugins/spotify": [
+				"dist/plugins/spotify/index.d.cts"
+			],
+			"plugins/tiktok": [
+				"dist/plugins/tiktok/index.d.cts"
+			],
+			"plugins/tmdb": [
+				"dist/plugins/tmdb/index.d.cts"
+			],
+			"plugins/type-profiles": [
+				"dist/plugins/type-profiles/index.d.cts"
+			],
+			"plugins/wikipedia": [
+				"dist/plugins/wikipedia/index.d.cts"
+			],
+			"plugins/x": [
+				"dist/plugins/x/index.d.cts"
+			],
+			"plugins/youtube": [
+				"dist/plugins/youtube/index.d.cts"
+			],
+			"presets": [
+				"dist/presets/index.d.cts"
+			],
+			"server": [
+				"dist/server.d.cts"
+			],
+			"type-registry": [
+				"dist/type-registry.d.cts"
+			],
+			"types": [
+				"dist/types.d.cts"
+			],
+			"testing": [
+				"dist/testing.d.cts"
+			],
+			"plugins/coingecko": [
+				"dist/plugins/coingecko/index.d.cts"
+			],
+			"plugins/coinmarketcap": [
+				"dist/plugins/coinmarketcap/index.d.cts"
+			],
+			"plugins/etsy": [
+				"dist/plugins/etsy/index.d.cts"
+			],
+			"plugins/goodreads": [
+				"dist/plugins/goodreads/index.d.cts"
+			],
+			"plugins/int": [
+				"dist/plugins/int/index.d.cts"
+			],
+			"plugins/letterboxd": [
+				"dist/plugins/letterboxd/index.d.cts"
+			],
+			"plugins/openlibrary": [
+				"dist/plugins/openlibrary/index.d.cts"
+			],
+			"plugins/places": [
+				"dist/plugins/places/index.d.cts"
+			],
+			"plugins/shopify": [
+				"dist/plugins/shopify/index.d.cts"
+			],
+			"plugins/steam": [
+				"dist/plugins/steam/index.d.cts"
+			],
+			"plugins/wikidata": [
+				"dist/plugins/wikidata/index.d.cts"
+			],
+			"artifact-types": [
+				"dist/artifact-types.d.cts"
+			],
+			"plugin-api": [
+				"dist/plugin-api.d.cts"
+			],
+			"outcome": [
+				"dist/outcome.d.cts"
+			],
+			"identifier-rung-projection": [
+				"dist/identifier-rung-projection.d.cts"
+			],
+			"url-hygiene": [
+				"dist/url-hygiene.d.cts"
+			],
+			"ssrf": [
+				"dist/ssrf.d.cts"
+			],
+			"ssrf-guard": [
+				"dist/ssrf-guard.d.cts"
+			],
+			"provider-metrics-contract": [
+				"dist/provider-metrics-contract.d.cts"
+			],
+			"adapters/upstash": [
+				"dist/adapters/upstash.d.cts"
+			]
 		}
 	},
 	"license": "MIT",
 	"scripts": {
-		"build": "node ../../scripts/clean-dist.mjs && tsc -p tsconfig.build.json && node ../../scripts/normalize-dist-imports.mjs",
+		"build": "node ../../scripts/build-package.mjs",
 		"clean": "git clean -xdf .cache .turbo dist node_modules",
 		"dev": "tsc --watch",
 		"typecheck": "tsc --noEmit -p tsconfig.typecheck.json",
@@ -237,8 +878,9 @@
 	},
 	"version": "0.1.0",
 	"description": "Composable atom classification engine, plugins, and configurable runtime presets",
-	"main": "./dist/index.js",
-	"types": "./dist/index.d.ts",
+	"main": "./dist/index.cjs",
+	"module": "./dist/index.js",
+	"types": "./dist/index.d.cts",
 	"files": [
 		"dist",
 		"README.md",

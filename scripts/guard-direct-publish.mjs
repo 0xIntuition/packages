@@ -127,6 +127,7 @@ if (isDocsOnly) {
 } else {
 	assertEntrypoint(packageJson.main, 'main');
 	assertEntrypoint(packageJson.types, 'types');
+	if (packageJson.module !== undefined) assertEntrypoint(packageJson.module, 'module');
 }
 
 if (!Array.isArray(packageJson.files)) {

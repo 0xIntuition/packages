@@ -1,0 +1,11 @@
+{
+	"$comment": "Known module-format smoke failures, read by scripts/module-format-smoke.cjs. A listed failure that starts passing fails the run, so keep this list exact. when: 'without-require-esm' = Node below 20.19 / 22.12; 'always' = every Node version.",
+	"expectedFailures": [
+		{
+			"mode": "require",
+			"when": "without-require-esm",
+			"packages": ["@0xintuition/react"],
+			"reason": "The wagmi peer dependency is ESM-only, so require() of the react package needs require(esm) (Node 20.19+ / 22.12+)."
+		}
+	]
+}

@@ -73,6 +73,7 @@ bun run schema-org:check-generated
 bun run classifications:check-creation-profiles
 bun run predicates:check-generated
 bun run registry:check
+bun run exports:check
 bun run registry:test
 bun run release:registry:test
 bun run conformance:check
@@ -102,6 +103,67 @@ For docs-only release-strategy edits, at minimum run:
 ```bash
 git diff --check
 ```
+
+## Module formats
+
+Every compiled package publishes an ESM build and a CommonJS build side by side,
+both produced by `scripts/build-package.mjs` (tsdown, unbundled: one output file
+per source module). Each package's `build` script is
+`node ../../scripts/build-package.mjs`; the build entries come from the
+package's own `exports` map.
+
+| Output | Files | Notes |
+| --- | --- | --- |
+| ESM | `dist/**/*.js`, `dist/**/*.d.ts` | The published ESM layout. |
+| CommonJS | `dist/**/*.cjs`, `dist/**/*.d.cts` | Beside the ESM files. Dependencies stay external. |
+
+No sourcemaps or declaration maps are emitted. The build is not a type gate:
+`bun run typecheck` (tsc) is.
+
+Every exports subpath, wildcards included, uses exactly this shape and
+condition order:
+
+```jsonc
+"./errors": {
+  "module-sync": { "types": "./dist/errors.d.ts",  "default": "./dist/errors.js"  },
+  "import":      { "types": "./dist/errors.d.ts",  "default": "./dist/errors.js"  },
+  "require":     { "types": "./dist/errors.d.cts", "default": "./dist/errors.cjs" }
+}
+```
+
+- `module-sync` makes `require()` on Node.js 20.19+ / 22.12+ load the single ESM
+  copy, so classes are never duplicated (`instanceof` keeps working). Older
+  Node.js versions load the CommonJS copy through `require`.
+- Top-level fields: `"main": "./dist/index.cjs"`, `"module": "./dist/index.js"`,
+  `"types": "./dist/index.d.cts"`; `type` stays `"module"`.
+- `typesVersions` serves TypeScript `node10` resolution. Every entry maps to a
+  `.d.cts` file; a `package.json` key is always present; when a `"*"` subpath
+  exists, a `"dist/index.d.cts"` self-mapping comes first and `"*"` last.
+- Manifests are committed in this shape. Nothing rewrites them at build time.
+  `bun run exports:write` rewrites a new or changed manifest to the shape.
+
+A dependency that cannot be `require()`d at all (ESM-only, no `require`
+condition) may be inlined into one package's CommonJS build only, through
+`CJS_PASS_OVERRIDES` in `scripts/build-package.mjs`, with a third-party notice
+in the package. Today that applies to `multiformats` in
+`@0xintuition/atom-parser` (see its `THIRD_PARTY_NOTICES.md`).
+
+Gates, all of which must stay green for every compiled package:
+
+| Gate | What it checks |
+| --- | --- |
+| `bun run registry:check` | Every manifest matches the shape above. |
+| `bun run exports:check` | After a build: every exports target exists, wildcard directories hold `.js`/`.d.ts`/`.cjs`/`.d.cts` quadruples, no maps are emitted, and no `dist/` path or file contains an absolute path or a `node_modules` path. |
+| `bun run smoke:tarballs` | Packed tarballs must contain `dist/index.cjs` and `dist/index.d.cts`; `publint --strict` and `attw` (all resolution modes) are clean; `import()` and `require()` of every public specifier load with identical export names; NodeNext-CJS and node10 TypeScript consumers typecheck. |
+| CI `module-format-compat` | `scripts/module-format-smoke.cjs` on Node 18, 20, 22.11, 22 and 24 against `scripts/module-format-expected-failures.json`, which fails on new failures and on unexpected passes. On Node 20.19+ / 22.12+ it also asserts that `require()` and `import()` return the same `RequestSlotTimeoutError` class. |
+
+Known limits: `@0xintuition/react` needs Node.js 20.19+ / 22.12+ for
+`require()`, because its `wagmi` peer dependency is ESM-only. Below those
+versions, a process that loads a package through both `import` and `require()`
+gets two copies of its classes.
+
+New packages must follow this section; `scripts/check-package-exports.mjs`
+enforces it.
 
 ## Package Graph and Publish Order
 

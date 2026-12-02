@@ -2,7 +2,7 @@
 
 TypeScript libraries for building applications on Intuition’s identity and knowledge graph protocol.
 
-These packages split Intuition's protocol, identity, and knowledge-graph modeling tools into focused ESM-only TypeScript packages. Builders can install only the layers they need while still converging on shared Intuition vocabulary, deterministic IDs, and graph modeling conventions.
+These packages split Intuition's protocol, identity, and knowledge-graph modeling tools into focused TypeScript packages that ship both ESM and CommonJS builds. Builders can install only the layers they need while still converging on shared Intuition vocabulary, deterministic IDs, and graph modeling conventions.
 
 [View the @0xintuition npm organization](https://www.npmjs.com/org/0xintuition).
 
@@ -122,7 +122,7 @@ Use `fields` to render atom inputs and `relationships` to suggest triples such a
 ## Install
 
 Published packages can be installed with npm, Bun, or another package manager.
-The repository itself uses Bun. Packages are ESM-only; use `import`.
+The repository itself uses Bun. Packages ship ESM and CommonJS builds, so both `import` and `require()` work on Node.js 20+.
 For example, the semantic data packages:
 
 ```bash
