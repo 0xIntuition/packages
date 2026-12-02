@@ -1,6 +1,6 @@
 {
 	"name": "@0xintuition/iid",
-	"version": "0.1.0",
+	"version": "0.1.1",
 	"description": "Intuition Identifier (IID) reference implementation: deterministic entity identifiers, scheme canonicalizers, NORM-1, gen1 derivation, and the declarative identity-ladder engine",
 	"private": false,
 	"license": "MIT",

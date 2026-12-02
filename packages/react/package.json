@@ -1,6 +1,6 @@
 {
 	"name": "@0xintuition/react",
-	"version": "0.1.0",
+	"version": "0.1.1",
 	"description": "React hooks for core Intuition protocol interactions",
 	"private": false,
 	"license": "MIT",
@@ -78,15 +78,15 @@
 		"check:unsafe:write": "biome check --write --unsafe"
 	},
 	"dependencies": {
-		"@0xintuition/ids": "^0.1.0"
+		"@0xintuition/ids": "^0.1.1"
 	},
 	"peerDependencies": {
 		"@tanstack/react-query": ">=5",
 		"react": ">=18",
 		"viem": "^2.0.0",
 		"wagmi": ">=2",
-		"@0xintuition/protocol": "^4.0.0",
-		"@0xintuition/deployments": "^0.1.0"
+		"@0xintuition/protocol": "^4.1.0",
+		"@0xintuition/deployments": "^0.1.1"
 	},
 	"devDependencies": {
 		"typescript": "^5.9.3",
@@ -99,8 +99,8 @@
 		"react-dom": "19.1.0",
 		"viem": "^2.31.4",
 		"wagmi": "^2.15.4",
-		"@0xintuition/protocol": "^4.0.0",
-		"@0xintuition/deployments": "^0.1.0"
+		"@0xintuition/protocol": "^4.1.0",
+		"@0xintuition/deployments": "^0.1.1"
 	},
 	"engines": {
 		"node": ">=20"
