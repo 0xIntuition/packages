@@ -1,6 +1,6 @@
 {
 	"name": "@0xintuition/sdk",
-	"version": "4.0.0",
+	"version": "4.1.0",
 	"description": "Intuition SDK",
 	"private": false,
 	"license": "MIT",
@@ -165,11 +165,11 @@
 		"check:unsafe:write": "biome check --write --unsafe"
 	},
 	"dependencies": {
-		"@0xintuition/curves": "^0.1.0",
-		"@0xintuition/deployments": "^0.1.0",
-		"@0xintuition/ids": "^0.1.0",
-		"@0xintuition/periphery": "^0.1.0",
-		"@0xintuition/protocol": "^4.0.0"
+		"@0xintuition/curves": "^0.1.1",
+		"@0xintuition/deployments": "^0.1.1",
+		"@0xintuition/ids": "^0.1.1",
+		"@0xintuition/periphery": "^0.1.1",
+		"@0xintuition/protocol": "^4.1.0"
 	},
 	"peerDependencies": {
 		"viem": "^2.0.0"

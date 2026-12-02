@@ -35,7 +35,7 @@ type CrossrefResponse = {
 	message?: CrossrefMessage;
 };
 
-const defaultUserAgent = '@0xintuition/atom-enrichment/0.1.0 (https://0xintuition.com)';
+const defaultUserAgent = '@0xintuition/atom-enrichment/0.1.1 (https://0xintuition.com)';
 
 export function createCrossrefPlugin(options: CreateCrossrefPluginOptions = {}): EnrichmentPlugin {
 	const fetcher = options.fetch ?? (globalThis.fetch as FetchLike);

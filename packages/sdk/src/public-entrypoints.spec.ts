@@ -31,7 +31,7 @@ const distEntry = (path: string) => ({
 
 describe('@0xintuition/sdk package manifest', () => {
 	it('publishes stable sdk v4 on latest', () => {
-		expect(packageJson.version).toBe('4.0.0');
+		expect(packageJson.version).toBe('4.1.0');
 		expect(packageJson.private).toBe(false);
 		expect(packageJson.publishConfig).toEqual({ access: 'public', tag: 'latest' });
 	});

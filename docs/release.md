@@ -285,7 +285,7 @@ helper. It builds the package, validates the direct-publish guard, runs
 `npm pack` from the package root, and prints the produced tarball path.
 
 Internal dependencies on stable workspace versions use caret ranges anchored to
-the current workspace version (for example, `^4.0.0` or `^0.1.0`). Dependencies
+the current workspace version (for example, `^4.1.0` or `^0.1.1`). Dependencies
 on prerelease versions use exact pins. This rule also applies to peer and
 development dependencies.
 `registry:check` and tarball smoke tests enforce it.
