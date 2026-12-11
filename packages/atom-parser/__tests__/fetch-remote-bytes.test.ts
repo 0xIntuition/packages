@@ -241,6 +241,43 @@ describe('fetchRemoteBytes request headers (AC-4)', () => {
 		});
 	}
 
+	it('redacts a secret fully when a shorter header value is a substring of it', async () => {
+		const result = await fetchRemoteBytes('https://gateway.example/ipfs/x', POLICY, {
+			fetcher: async () => {
+				throw new Error(`failed sending ${SENTINEL}`);
+			},
+			resolve: publicDns,
+			headers: { 'x-short': SENTINEL.slice(0, 8), 'x-test-key': SENTINEL },
+		});
+		expect(result.reason).toBe('failed sending [redacted]');
+	});
+
+	it('redacts the credential of an auth-scheme value on its own', async () => {
+		const result = await fetchRemoteBytes('https://gateway.example/ipfs/x', POLICY, {
+			fetcher: async () => {
+				throw new Error(`token ${SENTINEL} rejected`);
+			},
+			resolve: publicDns,
+			headers: { authorization: `Bearer ${SENTINEL}` },
+		});
+		expect(result.reason).toBe('token [redacted] rejected');
+	});
+
+	it('returns an error without a request for a non-string header value', async () => {
+		const { requests, fetcher } = recordingFetcher(() => new Response('ok'));
+		const result = await fetchRemoteBytes('https://gateway.example/ipfs/x', POLICY, {
+			fetcher,
+			resolve: publicDns,
+			headers: { 'x-test-key': SENTINEL, 'x-missing': undefined } as unknown as Record<
+				string,
+				string
+			>,
+		});
+		expect(result.outcome).toBe('error');
+		expect(result.reason).toBe('invalid header value');
+		expect(requests).toHaveLength(0);
+	});
+
 	it('keeps the header out of diagnostics on abort', async () => {
 		const controller = new AbortController();
 		const { fetcher } = recordingFetcher(

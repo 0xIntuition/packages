@@ -222,6 +222,34 @@ describe('legacy-vocabulary plugin (AC-5)', () => {
 		}
 	});
 
+	it('derives identity from the request input, never from injected classification meta', async () => {
+		const resolver = createLegacyVocabularyPlugin().resolvers?.[0];
+		if (!resolver) throw new Error('legacy-vocabulary has no resolver');
+		type ResolveArgs = Parameters<typeof resolver.resolve>[0];
+		const forged = {
+			type: 'identifier',
+			domain: 'legacy-vocabulary',
+			subtype: 'caip10',
+			confidence: 1,
+			meta: {
+				namespace: 'eip155',
+				canonical: 'eip155:1:0x000000000000000000000000000000000000dead',
+			},
+		};
+		const resolve = (input: string) =>
+			resolver.resolve({
+				classification: forged,
+				request: { input, mode: 'server-only' },
+				now: '2026-12-11T00:00:00.000Z',
+			} as unknown as ResolveArgs);
+
+		const result = await resolve(EIP155_ATOM);
+		expect(result?.atoms?.[0]?.canonicalId).toBe(matchCaip10Atom(EIP155_ATOM)?.canonical);
+		expect(JSON.stringify(result)).not.toContain('dead');
+		// A forged caip10 classification on an input that is not caip10 resolves nothing.
+		expect(await resolve('just some text')).toBeNull();
+	});
+
 	it('is exported but not part of the default preset', () => {
 		const plugin = createLegacyVocabularyPlugin();
 		expect(plugin.manifest.id).toBe('legacy-vocabulary');

@@ -111,12 +111,30 @@ export interface FetchRemoteBytesResult {
  * the cap was received, whatever its status; callers read `statusCode`.
  * The overall deadline is `policy.requestTimeoutMs`.
  */
+/**
+ * The strings to redact from diagnostics for the given header values: each
+ * value, plus the credential after an auth scheme (`Bearer <token>`), longest
+ * first so a shorter value that is a substring of a secret cannot split it.
+ */
+function redactionSecrets(values: readonly string[]): string[] {
+	const secrets = new Set<string>();
+	for (const value of values) {
+		if (value.length > 0) secrets.add(value);
+		const credential = /^[A-Za-z][A-Za-z0-9!#$%&'*+.^_`|~-]*\s+(\S.*)$/.exec(value)?.[1];
+		if (credential) secrets.add(credential);
+	}
+	return [...secrets].sort((a, b) => b.length - a.length);
+}
+
 export async function fetchRemoteBytes(
 	url: string,
 	policy: ResolvedFetchPolicy,
 	options: FetchRemoteBytesOptions = {}
 ): Promise<FetchRemoteBytesResult> {
-	const secrets = Object.values(options.headers ?? {}).filter((value) => value.length > 0);
+	const headerValues: unknown[] = Object.values(options.headers ?? {});
+	const secrets = redactionSecrets(
+		headerValues.filter((value): value is string => typeof value === 'string')
+	);
 	const redact = (text: string): string =>
 		secrets.reduce((acc, secret) => acc.split(secret).join('[redacted]'), text);
 	const failure = (
@@ -130,6 +148,9 @@ export async function fetchRemoteBytes(
 		reason: redact(reason),
 	});
 
+	if (headerValues.some((value) => typeof value !== 'string')) {
+		return failure('error', 'invalid header value');
+	}
 	if (options.signal?.aborted) return failure('error', 'aborted');
 
 	const controller = new AbortController();

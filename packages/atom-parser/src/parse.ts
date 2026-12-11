@@ -15,6 +15,7 @@ import {
 
 const ASCII_EDGE_WHITESPACE = /^[\t-\r ]+|[\t-\r ]+$/g;
 const MAX_RESOLVER_REASON_LENGTH = 256;
+const LONE_SURROGATE = /[\ud800-\udbff](?![\udc00-\udfff])|(?<![\ud800-\udbff])[\udc00-\udfff]/g;
 
 export async function parseAtom(input: string, options?: ParseOptions): Promise<ParseResult> {
 	const maxInputBytes = options?.maxInputBytes ?? DEFAULT_MAX_INPUT_BYTES;
@@ -128,14 +129,20 @@ function markUnresolved(result: IpfsParseResult, resolution: IpfsResolution): vo
 
 function isResolverResult(value: unknown): value is IpfsResolverResult {
 	if (!value || typeof value !== 'object') return false;
-	const candidate = value as { status?: unknown; bytes?: unknown };
+	const candidate = value as { status?: unknown; bytes?: unknown; contentType?: unknown };
 	if (candidate.status === 'unresolved') return true;
-	return candidate.status === 'resolved' && candidate.bytes instanceof Uint8Array;
+	return (
+		candidate.status === 'resolved' &&
+		candidate.bytes instanceof Uint8Array &&
+		(candidate.contentType === undefined || typeof candidate.contentType === 'string')
+	);
 }
 
 function boundedReason(reason: unknown): string {
 	const text = typeof reason === 'string' && reason.length > 0 ? reason : 'resolver_error';
-	return text.slice(0, MAX_RESOLVER_REASON_LENGTH);
+	// Unpaired surrogates (including one left by the cut) become U+FFFD, so the
+	// reason is always well-formed text that JSON stores such as Postgres jsonb accept.
+	return text.slice(0, MAX_RESOLVER_REASON_LENGTH).replace(LONE_SURROGATE, '�');
 }
 
 function resolveFetchPolicy(options: ParseOptions): ResolvedFetchPolicy {

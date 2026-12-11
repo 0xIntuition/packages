@@ -288,7 +288,8 @@ const result = await parseAtom('ipfs://bafkrei...', { ipfsResolver })
 - `contentType` is optional. Omit it for raw IPFS blocks so the content is
   sniffed rather than typed by a transport header such as
   `application/vnd.ipld.raw`.
-- `resolution` is present only when the resolver was called.
+- `resolution` is present only when the resolver was called. On the resolver
+  path no remote inspection runs, so `result.remote` stays `undefined`.
 
 `decodeIpfsCid(cid)` (`@0xintuition/atom-parser/ipfs`) decodes a CID with the
 same parser `parseAtom` uses and returns `{ canonical, version, codec,
@@ -299,9 +300,12 @@ bytes you return, for example that the sha2-256 of a raw (`0x55`) block equals
 `fetchRemoteBytes(url, policy, { headers, signal })`
 (`@0xintuition/atom-parser/remote`) fetches raw bytes through the same URL
 checks, private-network denial, redirect limit and byte cap as remote
-inspection, with no content analysis. It never throws. `headers` are sent on
-the first request only, never on a redirect hop, and their values are never
-echoed in `reason`, so it is suitable for a gateway token header.
+inspection, with no content analysis. It never throws, and one
+`requestTimeoutMs` deadline covers every redirect hop. `headers` are sent on
+the first request only, never on a redirect hop, and their values (and the
+credential after an auth scheme such as `Bearer`) are never echoed in
+`reason`, so it is suitable for a gateway token header. A non-string header
+value returns an `error` outcome without sending a request.
 
 ## Remote transport policy
 

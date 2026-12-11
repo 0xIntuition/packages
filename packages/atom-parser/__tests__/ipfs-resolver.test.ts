@@ -152,6 +152,15 @@ describe('unresolved outcomes (AC-2)', () => {
 			(async () => ({ status: 'resolved', bytes: 'nope' })) as unknown as IpfsResolver,
 			'resolver_error',
 		],
+		[
+			'a non-string content type',
+			(async () => ({
+				status: 'resolved',
+				bytes: DOC_BYTES,
+				contentType: 5,
+			})) as unknown as IpfsResolver,
+			'resolver_error',
+		],
 	];
 
 	for (const [label, resolver, reason] of cases) {
@@ -164,6 +173,23 @@ describe('unresolved outcomes (AC-2)', () => {
 			expect(result.warnings.map((w) => w.code)).toContain('IPFS_UNRESOLVED');
 		});
 	}
+
+	it('bounds the reason without leaving half of a surrogate pair', async () => {
+		const reason = `${'a'.repeat(255)}\u{1F600}tail \udc00 end`;
+		const result = asIpfs(
+			await parseAtom(`ipfs://${RAW_CID}`, {
+				ipfsResolver: async () => ({ status: 'unresolved', reason }),
+			})
+		);
+		expect(result.resolution).toEqual({
+			status: 'unresolved',
+			reason: `${'a'.repeat(255)}�`,
+		});
+		const lone = await parseAtom(`ipfs://${RAW_CID}`, {
+			ipfsResolver: async () => ({ status: 'unresolved', reason: 'cut \udc00 here' }),
+		});
+		expect(asIpfs(lone).resolution?.reason).toBe('cut � here');
+	});
 
 	it('keeps output identical to 0.1.0 when the option is unset', async () => {
 		const result = asIpfs(await parseAtom(`ipfs://${RAW_CID}`));
