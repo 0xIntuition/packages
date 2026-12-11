@@ -82,6 +82,42 @@ export interface IpfsParseResult extends RemoteCapableBase {
 	cid: string;
 	path: string | undefined;
 	gatewayUrl: string | undefined;
+	/** Present only when `ParseOptions.ipfsResolver` was called for this atom. */
+	resolution?: IpfsResolution;
+}
+
+// ── Caller-supplied IPFS resolution ─────────────────────────────
+
+export interface IpfsResolverRef {
+	cid: string;
+	path: string | undefined;
+}
+
+export interface IpfsResolverContext {
+	/** Aborted when the parser's resolver deadline (`ipfsRequestTimeoutMs`) expires. */
+	signal: AbortSignal;
+	/** Largest body the parser will analyze; more bytes settle as `oversized`. */
+	maxBytes: number;
+}
+
+export type IpfsResolverResult =
+	| { status: 'resolved'; bytes: Uint8Array; contentType?: string }
+	| { status: 'unresolved'; reason: string };
+
+/**
+ * Supplies the bytes of an `ipfs://` atom instead of a gateway request. When set,
+ * the atom is kind `ipfs` and `remoteFetch` is not `false`, `parseAtom` calls it
+ * exactly once and makes no HTTP request for that atom.
+ */
+export type IpfsResolver = (
+	ref: IpfsResolverRef,
+	ctx: IpfsResolverContext
+) => Promise<IpfsResolverResult>;
+
+export interface IpfsResolution {
+	status: 'resolved' | 'unresolved';
+	/** `resolver_error` or `oversized` when the parser decided; otherwise the resolver's reason. */
+	reason?: string;
 }
 
 export interface UrlParseResult extends RemoteCapableBase {
@@ -182,6 +218,8 @@ export interface ParseOptions {
 	maxResponseBytes?: number;
 	inspectBytes?: number;
 	ipfsGatewayBaseUrl?: string;
+	/** See {@link IpfsResolver}. Bounded by `ipfsRequestTimeoutMs`. */
+	ipfsResolver?: IpfsResolver;
 }
 
 export interface ResolvedFetchPolicy {

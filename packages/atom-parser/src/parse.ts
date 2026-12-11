@@ -1,8 +1,12 @@
 import { detectLocal } from './detect.js';
-import { inspectRemote } from './remote.js';
+import { analyzeResolvedBody, inspectRemote } from './remote.js';
 import {
 	DEFAULT_FETCH_POLICY,
 	DEFAULT_MAX_INPUT_BYTES,
+	type IpfsParseResult,
+	type IpfsResolution,
+	type IpfsResolver,
+	type IpfsResolverResult,
 	ParseError,
 	type ParseOptions,
 	type ParseResult,
@@ -10,6 +14,7 @@ import {
 } from './types.js';
 
 const ASCII_EDGE_WHITESPACE = /^[\t-\r ]+|[\t-\r ]+$/g;
+const MAX_RESOLVER_REASON_LENGTH = 256;
 
 export async function parseAtom(input: string, options?: ParseOptions): Promise<ParseResult> {
 	const maxInputBytes = options?.maxInputBytes ?? DEFAULT_MAX_INPUT_BYTES;
@@ -37,6 +42,10 @@ export async function parseAtom(input: string, options?: ParseOptions): Promise<
 
 	if (remoteFetch) {
 		const policy = resolveFetchPolicy(options ?? {});
+		if (result.kind === 'ipfs' && options?.ipfsResolver) {
+			await applyIpfsResolver(result, options.ipfsResolver, policy);
+			return result;
+		}
 		const remoteResult = await inspectRemote(result, policy);
 		if (remoteResult) {
 			if (result.kind === 'url' || result.kind === 'ipfs') {
@@ -49,6 +58,84 @@ export async function parseAtom(input: string, options?: ParseOptions): Promise<
 	}
 
 	return result;
+}
+
+/**
+ * Calls the caller's resolver exactly once, bounded by `ipfsRequestTimeoutMs` from
+ * the moment it is called. Never rejects: thrown errors, rejections, the deadline and
+ * oversized bodies all settle as unresolved. A result arriving after the deadline is
+ * ignored.
+ */
+async function applyIpfsResolver(
+	result: IpfsParseResult,
+	resolver: IpfsResolver,
+	policy: ResolvedFetchPolicy
+): Promise<void> {
+	const controller = new AbortController();
+	const maxBytes = policy.maxResponseBytes;
+	let timeoutId: ReturnType<typeof setTimeout> | undefined;
+
+	const deadline = new Promise<'deadline'>((resolve) => {
+		timeoutId = setTimeout(() => resolve('deadline'), policy.ipfsRequestTimeoutMs);
+	});
+	let call: Promise<IpfsResolverResult | 'error'>;
+	try {
+		call = Promise.resolve(
+			resolver({ cid: result.cid, path: result.path }, { signal: controller.signal, maxBytes })
+		).catch(() => 'error' as const);
+	} catch {
+		call = Promise.resolve('error' as const);
+	}
+
+	const settled = await Promise.race([call, deadline]);
+	clearTimeout(timeoutId);
+	if (settled === 'deadline') {
+		controller.abort();
+		return markUnresolved(result, { status: 'unresolved', reason: 'resolver_error' });
+	}
+	if (settled === 'error' || !isResolverResult(settled)) {
+		return markUnresolved(result, { status: 'unresolved', reason: 'resolver_error' });
+	}
+	if (settled.status === 'unresolved') {
+		return markUnresolved(result, {
+			status: 'unresolved',
+			reason: boundedReason(settled.reason),
+		});
+	}
+	if (settled.bytes.byteLength > maxBytes) {
+		return markUnresolved(result, { status: 'unresolved', reason: 'oversized' });
+	}
+
+	const analysis = analyzeResolvedBody(
+		settled.bytes,
+		settled.contentType,
+		policy.inspectBytes,
+		'resolved_ipfs'
+	);
+	result.subtype = analysis.subtype;
+	result.structuredDocument = analysis.structuredDocument;
+	result.resolution = { status: 'resolved' };
+}
+
+function markUnresolved(result: IpfsParseResult, resolution: IpfsResolution): void {
+	result.structuredDocument = undefined;
+	result.resolution = resolution;
+	result.warnings.push({
+		code: 'IPFS_UNRESOLVED',
+		message: 'the IPFS resolver did not supply a document for this atom',
+	});
+}
+
+function isResolverResult(value: unknown): value is IpfsResolverResult {
+	if (!value || typeof value !== 'object') return false;
+	const candidate = value as { status?: unknown; bytes?: unknown };
+	if (candidate.status === 'unresolved') return true;
+	return candidate.status === 'resolved' && candidate.bytes instanceof Uint8Array;
+}
+
+function boundedReason(reason: unknown): string {
+	const text = typeof reason === 'string' && reason.length > 0 ? reason : 'resolver_error';
+	return text.slice(0, MAX_RESOLVER_REASON_LENGTH);
 }
 
 function resolveFetchPolicy(options: ParseOptions): ResolvedFetchPolicy {

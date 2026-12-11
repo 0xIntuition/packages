@@ -9,6 +9,7 @@ import type {
 	ParseWarning,
 	RemoteContentKind,
 	RemoteInspection,
+	RemoteOutcome,
 	ResolvedFetchPolicy,
 	StructuredDocumentCandidate,
 } from './types.js';
@@ -83,6 +84,175 @@ export async function inspectRemote(
 		}
 		throw err;
 	}
+}
+
+export type FetchRemoteBytesOptions = RemoteFetchOptions & {
+	/** Sent on the request to `url` only, never on a redirect hop. Never echoed in diagnostics. */
+	headers?: Record<string, string>;
+	/** Cancels the request; the result then has `reason: 'aborted'` and no bytes. */
+	signal?: AbortSignal;
+};
+
+export interface FetchRemoteBytesResult {
+	outcome: RemoteOutcome;
+	statusCode?: number;
+	/** Response header values exactly as received. */
+	headers: { contentType?: string; retryAfter?: string };
+	/** The full body, for any status, when it fits within `policy.maxResponseBytes`. */
+	bytes?: Uint8Array;
+	reason?: string;
+}
+
+/**
+ * Fetches the raw bytes at `url` through the same URL validation, DNS pinning,
+ * private-network denial, redirect limit and byte cap as `inspectRemote`, with no
+ * content analysis. Never throws: network failures, HTTP failures and aborts are
+ * reported in the result. `outcome` is `success` whenever a complete response within
+ * the cap was received, whatever its status; callers read `statusCode`.
+ * The overall deadline is `policy.requestTimeoutMs`.
+ */
+export async function fetchRemoteBytes(
+	url: string,
+	policy: ResolvedFetchPolicy,
+	options: FetchRemoteBytesOptions = {}
+): Promise<FetchRemoteBytesResult> {
+	const secrets = Object.values(options.headers ?? {}).filter((value) => value.length > 0);
+	const redact = (text: string): string =>
+		secrets.reduce((acc, secret) => acc.split(secret).join('[redacted]'), text);
+	const failure = (
+		outcome: RemoteOutcome,
+		reason: string,
+		statusCode?: number
+	): FetchRemoteBytesResult => ({
+		outcome,
+		...(statusCode !== undefined ? { statusCode } : {}),
+		headers: {},
+		reason: redact(reason),
+	});
+
+	if (options.signal?.aborted) return failure('error', 'aborted');
+
+	const controller = new AbortController();
+	let timedOut = false;
+	const timeoutId = setTimeout(() => {
+		timedOut = true;
+		controller.abort();
+	}, policy.requestTimeoutMs);
+	const onExternalAbort = () => controller.abort();
+	options.signal?.addEventListener('abort', onExternalAbort, { once: true });
+	const aborted = (): FetchRemoteBytesResult =>
+		timedOut ? failure('timeout', 'timeout') : failure('error', 'aborted');
+
+	let currentUrl = url;
+	let redirectCount = 0;
+	let response: Response | undefined;
+	try {
+		while (true) {
+			if (controller.signal.aborted) return aborted();
+			const connection = await waitForOperation(
+				validateTarget(currentUrl, policy, options),
+				controller.signal
+			);
+			const transport =
+				!options.fetcher || options.fetcher === runtimeFetch
+					? fetchWithPinnedNodeTransport
+					: options.fetcher;
+			response = await waitForOperation(
+				transport(currentUrl, {
+					redirect: 'manual',
+					signal: controller.signal,
+					connection,
+					...(redirectCount === 0 && options.headers ? { headers: options.headers } : {}),
+				}),
+				controller.signal
+			);
+			const statusCode = response.status;
+			const headers = {
+				...(response.headers.get('content-type') !== null
+					? { contentType: response.headers.get('content-type') as string }
+					: {}),
+				...(response.headers.get('retry-after') !== null
+					? { retryAfter: response.headers.get('retry-after') as string }
+					: {}),
+			};
+
+			if (statusCode >= 300 && statusCode < 400) {
+				const location = response.headers.get('location');
+				if (redirectCount >= policy.maxRedirects) {
+					return {
+						...failure('redirect_limit_exceeded', 'redirect limit exceeded', statusCode),
+						headers,
+					};
+				}
+				if (!location) {
+					return {
+						...failure('error', 'redirect response missing Location header', statusCode),
+						headers,
+					};
+				}
+				if (response.body && !response.body.locked) {
+					void response.body.cancel().catch(() => undefined);
+				}
+				currentUrl = new URL(location, currentUrl).href;
+				redirectCount++;
+				continue;
+			}
+
+			const declared = response.headers.get('content-length');
+			const contentLength = declared ? Number.parseInt(declared, 10) : undefined;
+			if (contentLength !== undefined && contentLength > policy.maxResponseBytes) {
+				return {
+					...failure('oversized', 'response exceeded the configured byte limit', statusCode),
+					headers,
+				};
+			}
+			let body: Uint8Array;
+			try {
+				({ fullBody: body } = await readBodyLimited(
+					response,
+					policy.maxResponseBytes,
+					0,
+					controller.signal
+				));
+			} catch (err) {
+				if (err instanceof OversizedError) {
+					return {
+						...failure('oversized', 'response exceeded the configured byte limit', statusCode),
+						headers,
+					};
+				}
+				throw err;
+			}
+			return { outcome: 'success', statusCode, headers, bytes: body };
+		}
+	} catch (err) {
+		if (err instanceof RemotePolicyDeniedError) return failure('denied', err.message);
+		if (controller.signal.aborted && !(err instanceof RemoteResolutionError)) return aborted();
+		return failure('error', err instanceof Error ? err.message : String(err));
+	} finally {
+		clearTimeout(timeoutId);
+		options.signal?.removeEventListener('abort', onExternalAbort);
+		controller.abort();
+		if (response?.body && !response.body.locked) {
+			void response.body.cancel().catch(() => undefined);
+		}
+	}
+}
+
+/**
+ * Analyzes bytes the caller already holds exactly as a 200 response body is analyzed
+ * by `inspectRemote`: content sniffing, then structured-document analysis for JSON.
+ */
+export function analyzeResolvedBody(
+	bytes: Uint8Array,
+	contentType: string | undefined,
+	inspectBytes: number,
+	source: 'resolved_url' | 'resolved_ipfs'
+): { subtype: RemoteContentKind; structuredDocument: StructuredDocumentCandidate | undefined } {
+	const subtype = classifyRemoteKind(contentType, bytes.subarray(0, inspectBytes));
+	const structuredDocument =
+		subtype === 'json_document' ? analyzeRemoteStructuredDocument(bytes, source) : undefined;
+	return { subtype, structuredDocument };
 }
 
 type RemoteTarget = { url: string; timeoutMs: number } | { warning: ParseWarning };
