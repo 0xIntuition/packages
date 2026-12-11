@@ -80,6 +80,11 @@
 		"reason": "Structural identity URL parser."
 	},
 	{
+		"path": "packages/atom-classification/src/plugins/legacy-vocabulary/refine-schema-type.ts",
+		"pattern": "case 'themoviedb.org':",
+		"reason": "Offline URL-pattern type refinement; never requested."
+	},
+	{
 		"path": "packages/atom-enrichment/src/extraction/suggest.ts",
 		"pattern": "hostSuffixes: ['themoviedb.org'],",
 		"reason": "Recognize identity aliases for non-fetching extraction suggestions."

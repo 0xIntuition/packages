@@ -89,6 +89,17 @@ export { createInstagramOpenGraphAdapter } from './instagram/opengraph-adapter';
 export { createIntuitionIdPlugin } from './int';
 export type { IsbnPluginOptions } from './isbn';
 export { createIsbnPlugin } from './isbn';
+export type {
+	Caip10AtomMatch,
+	RefinedSchemaType,
+	SchemaOrgTermMatch,
+} from './legacy-vocabulary';
+export {
+	createLegacyVocabularyPlugin,
+	matchCaip10Atom,
+	matchSchemaOrgTerm,
+	refineSchemaTypeFromUrl,
+} from './legacy-vocabulary';
 export type { LetterboxdPluginOptions } from './letterboxd';
 export {
 	createLetterboxdDomainHtmlAdapter,
