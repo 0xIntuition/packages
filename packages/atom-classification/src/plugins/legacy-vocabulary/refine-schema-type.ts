@@ -42,6 +42,7 @@ const TMDB_MEDIA_TYPES: Readonly<Record<string, RefinedSchemaType>> = {
  * recognised; every other URL returns `undefined`. Reserved paths (for example
  * `github.com/settings` or `x.com/home`) are rejected by delegating to the
  * same platform profile classifiers the engine runs, so the rules cannot drift.
+ * Never throws: a URL a profile classifier cannot decode returns `undefined`.
  */
 export function refineSchemaTypeFromUrl(url: string): RefinedSchemaType | undefined {
 	const parsed = tryParseHttpUrl(url);
@@ -159,7 +160,14 @@ function profileSubtype(profile: PlatformV0Profile, url: string): string | undef
 		mode: 'client-only',
 		inputIntent: 'url-first',
 	};
-	const result = profile.classifier.classify(url, request);
+	let result: ReturnType<PlatformV0Profile['classifier']['classify']>;
+	try {
+		result = profile.classifier.classify(url, request);
+	} catch {
+		// A malformed percent-escape (for example `/package/%`) makes the
+		// shared decoders throw; outside the engine nothing isolates that.
+		return undefined;
+	}
 	if (!result || 'then' in result) {
 		return undefined;
 	}

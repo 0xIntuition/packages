@@ -263,6 +263,29 @@ describe('fetchRemoteBytes request headers (AC-4)', () => {
 		expect(result.reason).toBe('token [redacted] rejected');
 	});
 
+	// `Headers` strips leading and trailing HTTP whitespace, so a transport that
+	// echoes what it sent reports a form that differs from the value passed in.
+	const whitespaceVariants: ReadonlyArray<readonly [string, Record<string, string>]> = [
+		['a trailing space', { 'x-test-key': `${SENTINEL} ` }],
+		['a leading tab and trailing newline', { 'x-test-key': `\t${SENTINEL}\n` }],
+		['an auth scheme with trailing spaces', { authorization: `Bearer ${SENTINEL}  ` }],
+		['an auth scheme with leading whitespace', { authorization: ` \tBearer ${SENTINEL}` }],
+	];
+	for (const [label, headers] of whitespaceVariants) {
+		it(`redacts the normalized header value for ${label}`, async () => {
+			const result = await fetchRemoteBytes('https://gateway.example/ipfs/x', POLICY, {
+				fetcher: async (_input, init) => {
+					const sent = Object.values(Object.fromEntries(new Headers(init?.headers)));
+					throw new Error(`rejected [${sent.join('|')}] key=${SENTINEL}`);
+				},
+				resolve: publicDns,
+				headers,
+			});
+			expect(result.outcome).toBe('error');
+			expect(diagnostics(result)).not.toContain(SENTINEL);
+		});
+	}
+
 	it('returns an error without a request for a non-string header value', async () => {
 		const { requests, fetcher } = recordingFetcher(() => new Response('ok'));
 		const result = await fetchRemoteBytes('https://gateway.example/ipfs/x', POLICY, {

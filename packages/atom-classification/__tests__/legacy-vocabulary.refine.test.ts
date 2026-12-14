@@ -140,6 +140,38 @@ describe('refineSchemaTypeFromUrl (AC-6 supporting check)', () => {
 		expect(requests).toBe(0);
 	});
 
+	it('returns undefined instead of throwing for malformed npm percent-escapes', () => {
+		for (const url of [
+			'https://www.npmjs.com/package/%',
+			'https://www.npmjs.com/package/%E0%A4%A',
+			'https://npmjs.com/package/@types/%',
+			'https://www.npmjs.com/package/@%E0%A4%A/node',
+		]) {
+			expect({ url, type: refineSchemaTypeFromUrl(url) }).toEqual({ url, type: undefined });
+		}
+		expect(refineSchemaTypeFromUrl('https://www.npmjs.com/package/lodash')).toBe(
+			'SoftwareSourceCode'
+		);
+		expect(requests).toBe(0);
+	});
+
+	it('never throws on malformed percent-escapes for any listed host', () => {
+		for (const url of [
+			'https://x.com/%',
+			'https://instagram.com/%E0%A4%A',
+			'https://www.tiktok.com/@%',
+			'https://github.com/%E0%A4%A',
+			'https://github.com/ethereum/%',
+			'https://open.spotify.com/track/%',
+			'https://www.themoviedb.org/movie/%',
+			'https://www.goodreads.com/book/show/%E0%A4%A',
+			'https://openlibrary.org/works/%E0%A4%A',
+		]) {
+			expect(() => refineSchemaTypeFromUrl(url)).not.toThrow();
+		}
+		expect(requests).toBe(0);
+	});
+
 	it('returns only undefined or one of the nine types, synchronously and without a request', () => {
 		const allowed = new Set<string | undefined>([...REFINED_SCHEMA_TYPES, undefined]);
 		for (const url of [...PATTERN_TABLE_ROWS.flatMap(([, urls]) => urls), ...UNMATCHED_URLS]) {

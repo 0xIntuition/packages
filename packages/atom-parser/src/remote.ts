@@ -103,6 +103,32 @@ export interface FetchRemoteBytesResult {
 	reason?: string;
 }
 
+// Leading and trailing HTTP whitespace, which `Headers` strips from values.
+const HTTP_WHITESPACE_EDGES = /^[\t\n\r ]+|[\t\n\r ]+$/g;
+const AUTH_SCHEME_CREDENTIAL = /^[A-Za-z][A-Za-z0-9!#$%&'*+.^_`|~-]*\s+(\S.*)$/;
+
+/**
+ * The strings to redact from diagnostics for the given header values: each
+ * value as given and as `Headers` normalizes it, plus the credential after an
+ * auth scheme (`Bearer <token>`) in both forms, longest first so a shorter
+ * value that is a substring of a secret cannot split it.
+ */
+function redactionSecrets(values: readonly string[]): string[] {
+	const secrets = new Set<string>();
+	const add = (secret: string | undefined): void => {
+		if (secret && secret.length > 0) secrets.add(secret);
+	};
+	for (const value of values) {
+		for (const form of new Set([value, value.replace(HTTP_WHITESPACE_EDGES, '')])) {
+			add(form);
+			const credential = AUTH_SCHEME_CREDENTIAL.exec(form)?.[1];
+			add(credential);
+			add(credential?.replace(HTTP_WHITESPACE_EDGES, ''));
+		}
+	}
+	return [...secrets].sort((a, b) => b.length - a.length);
+}
+
 /**
  * Fetches the raw bytes at `url` through the same URL validation, DNS pinning,
  * private-network denial, redirect limit and byte cap as `inspectRemote`, with no
@@ -111,21 +137,6 @@ export interface FetchRemoteBytesResult {
  * the cap was received, whatever its status; callers read `statusCode`.
  * The overall deadline is `policy.requestTimeoutMs`.
  */
-/**
- * The strings to redact from diagnostics for the given header values: each
- * value, plus the credential after an auth scheme (`Bearer <token>`), longest
- * first so a shorter value that is a substring of a secret cannot split it.
- */
-function redactionSecrets(values: readonly string[]): string[] {
-	const secrets = new Set<string>();
-	for (const value of values) {
-		if (value.length > 0) secrets.add(value);
-		const credential = /^[A-Za-z][A-Za-z0-9!#$%&'*+.^_`|~-]*\s+(\S.*)$/.exec(value)?.[1];
-		if (credential) secrets.add(credential);
-	}
-	return [...secrets].sort((a, b) => b.length - a.length);
-}
-
 export async function fetchRemoteBytes(
 	url: string,
 	policy: ResolvedFetchPolicy,
