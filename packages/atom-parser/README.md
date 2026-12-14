@@ -34,7 +34,8 @@ The root entry point exports the parser, local detection, remote inspection, and
 ```typescript
 import { parseAtom } from '@0xintuition/atom-parser/parse'        // Main entry point
 import { detectLocal } from '@0xintuition/atom-parser/detect'      // Local detection only
-import { inspectRemote } from '@0xintuition/atom-parser/remote'    // Remote inspection
+import { inspectRemote, fetchRemoteBytes } from '@0xintuition/atom-parser/remote' // Remote inspection, raw bytes
+import { decodeIpfsCid } from '@0xintuition/atom-parser/ipfs'      // CID decoding
 import type { ParseResult, ParseOptions } from '@0xintuition/atom-parser/types'
 ```
 
@@ -247,8 +248,64 @@ interface ParseOptions {
   ipfsRequestTimeoutMs?: number    // IPFS-specific timeout (default: 8,000)
   maxResponseBytes?: number        // Max response body size (default: 1,048,576)
   inspectBytes?: number            // Bytes to read for content sniffing (default: 262,144)
+  ipfsResolver?: IpfsResolver      // Supplies ipfs:// bytes instead of a gateway request
 }
 ```
+
+## Resolving IPFS documents yourself
+
+Pass `ipfsResolver` when your application fetches IPFS content itself, for
+example from a cache, a keyed gateway or a verified block store. For an `ipfs`
+atom with `remoteFetch` not `false`, `parseAtom` calls the resolver exactly
+once and makes no HTTP request for that atom. The bytes go through the same
+analysis as a gateway response, so `subtype` and `structuredDocument` are
+filled the same way.
+
+```typescript
+import { parseAtom } from '@0xintuition/atom-parser'
+import type { IpfsResolver } from '@0xintuition/atom-parser/types'
+
+const ipfsResolver: IpfsResolver = async ({ cid, path }, { signal, maxBytes }) => {
+  const bytes = await myBlockStore.get(cid, { signal })   // your code
+  return bytes
+    ? { status: 'resolved', bytes }
+    : { status: 'unresolved', reason: 'not_cached' }
+}
+
+const result = await parseAtom('ipfs://bafkrei...', { ipfsResolver })
+// result.resolution → { status: 'resolved' } or { status: 'unresolved', reason }
+```
+
+- The call is bounded by `ipfsRequestTimeoutMs` (default 8,000 ms). At the
+  deadline `ctx.signal` is aborted and a later result is ignored.
+- `parseAtom` never rejects because of the resolver. A thrown error, a
+  rejection, a malformed result or the deadline settles as
+  `resolution: { status: 'unresolved', reason: 'resolver_error' }`; a body
+  larger than `ctx.maxBytes` (`maxResponseBytes`) as `reason: 'oversized'`.
+  An unresolved atom has no `structuredDocument` and carries an
+  `IPFS_UNRESOLVED` warning. Your own `reason` is kept, truncated to 256
+  characters.
+- `contentType` is optional. Omit it for raw IPFS blocks so the content is
+  sniffed rather than typed by a transport header such as
+  `application/vnd.ipld.raw`.
+- `resolution` is present only when the resolver was called. On the resolver
+  path no remote inspection runs, so `result.remote` stays `undefined`.
+
+`decodeIpfsCid(cid)` (`@0xintuition/atom-parser/ipfs`) decodes a CID with the
+same parser `parseAtom` uses and returns `{ canonical, version, codec,
+hashCode, digest }`, or `undefined` for an invalid CID. Use it to verify the
+bytes you return, for example that the sha2-256 of a raw (`0x55`) block equals
+`digest`.
+
+`fetchRemoteBytes(url, policy, { headers, signal })`
+(`@0xintuition/atom-parser/remote`) fetches raw bytes through the same URL
+checks, private-network denial, redirect limit and byte cap as remote
+inspection, with no content analysis. It never throws, and one
+`requestTimeoutMs` deadline covers every redirect hop. `headers` are sent on
+the first request only, never on a redirect hop, and their values (and the
+credential after an auth scheme such as `Bearer`) are never echoed in
+`reason`, so it is suitable for a gateway token header. A non-string header
+value returns an `error` outcome without sending a request.
 
 ## Remote transport policy
 

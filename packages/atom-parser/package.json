@@ -59,6 +59,20 @@
 				"default": "./dist/remote.cjs"
 			}
 		},
+		"./ipfs": {
+			"module-sync": {
+				"types": "./dist/ipfs.d.ts",
+				"default": "./dist/ipfs.js"
+			},
+			"import": {
+				"types": "./dist/ipfs.d.ts",
+				"default": "./dist/ipfs.js"
+			},
+			"require": {
+				"types": "./dist/ipfs.d.cts",
+				"default": "./dist/ipfs.cjs"
+			}
+		},
 		"./parse": {
 			"module-sync": {
 				"types": "./dist/parse.d.ts",
@@ -130,6 +144,9 @@
 			],
 			"remote": [
 				"dist/remote.d.cts"
+			],
+			"ipfs": [
+				"dist/ipfs.d.cts"
 			],
 			"parse": [
 				"dist/parse.d.cts"
