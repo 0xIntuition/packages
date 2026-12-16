@@ -46,7 +46,7 @@ describe('intuitionPeripheryDeployments', () => {
 	it('carries the mainnet and testnet FeeProxy', () => {
 		expect(intuitionPeripheryDeployments.FeeProxy).toEqual({
 			1155: '0x45B65BB9FFC4BC51C9e3a56902d9183dcff51B55',
-			13579: '0x847801465DcB17811089107c0051c49E0135F6B8',
+			13579: '0xD9BAA732a542F7C964cCa1bF9a246d4a5F1A0d79',
 		});
 	});
 
