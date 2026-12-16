@@ -35,7 +35,7 @@ export const intuitionDeployments: {
 	},
 	BaseEmissionsController: {
 		[base.id]: '0x7745bDEe668501E5eeF7e9605C746f9cDfb60667',
-		[baseSepolia.id]: '0x6B96fB3867b666A7957fa589866627ea902ec2C6',
+		[baseSepolia.id]: '0x82592aF86cb8E7BF1167464c6aAE93B2f4447dC4',
 	},
 	WrappedTrust: {
 		[intuitionTestnet.id]: '0xDE80b6EE63f7D809427CA350e30093F436A0fe35',
@@ -43,44 +43,44 @@ export const intuitionDeployments: {
 	},
 	MultiVault: {
 		// Reference canonical testnet deployment; historical instances use overrides.
-		[intuitionTestnet.id]: '0xF76d6976DeBFbB012ebc53e925BC4AEFCaA7C6c6',
+		[intuitionTestnet.id]: '0x2Ece8D4dEdcB9918A398528f3fa4688b1d2CAB91',
 		[intuitionMainnet.id]: '0x6E35cF57A41fA15eA0EaE9C33e751b01A784Fe7e',
 	},
 	TrustBonding: {
-		[intuitionTestnet.id]: '0x9E79446fE4B1683eF1678654554535a9c90B1C3D',
+		[intuitionTestnet.id]: '0xFd318c71928a59D49F1FC6D08B925a656688aD4E',
 		[intuitionMainnet.id]: '0x635bBD1367B66E7B16a21D6E5A63C812fFC00617',
 	},
 	SatelliteEmissionsController: {
-		[intuitionTestnet.id]: '0x2f4ef00b05f5AA9976154125Cc46D47CAB75B1b7',
+		[intuitionTestnet.id]: '0x21c20007879b560CCd3470C8F6E137B9fDf120F4',
 		[intuitionMainnet.id]: '0x73B8819f9b157BE42172E3866fB0Ba0d5fA0A5c6',
 	},
 	BondingCurveRegistry: {
-		[intuitionTestnet.id]: '0xb3bfd62d259E07d623844fC7bDB7D54F74Ff9052',
+		[intuitionTestnet.id]: '0x2AFC4949Dd3664219AA2c20133771658E93892A1',
 		[intuitionMainnet.id]: '0xd0E488Fb32130232527eedEB72f8cE2BFC0F9930',
 	},
 	LinearCurve: {
-		[intuitionTestnet.id]: '0x7499bFa918DBc73Ace4A05D6194a5Cd343AE32Dd',
+		[intuitionTestnet.id]: '0x6df5eecd9B14E31C98A027b8634876E4805F71B0',
 		[intuitionMainnet.id]: '0xc3eFD5471dc63d74639725f381f9686e3F264366',
 	},
 	OffsetProgressiveCurve: {
-		[intuitionTestnet.id]: '0x96bb9020ba4D027E42C29eCB3CEcc2471E505E6C',
+		[intuitionTestnet.id]: '0xE65EcaAF5964aC0d94459A66A59A8B9eBCE42CbB',
 		[intuitionMainnet.id]: '0x23afF95153aa88D28B9B97Ba97629E05D5fD335d',
 	},
 	// Registered as curve id 3 in the testnet BondingCurveRegistry. The mainnet curve deploys and
 	// registers separately, after the v1.1.0 upgrade; add its address then.
 	DynamicFeeFlatPriceCurve: {
-		[intuitionTestnet.id]: '0x3Bd2D1335161f3F2FA9eaA35a537415F7b10156A',
+		[intuitionTestnet.id]: '0x9428214CA6545e653CE420e96De9F09b62feFaFe',
 	},
 	AtomWalletFactory: {
-		[intuitionTestnet.id]: '0x900cff1007055c850FB48695a3CB121290d6f17b',
+		[intuitionTestnet.id]: '0xa4e96c6dB8Dd3314c64bF9d0E845A4905a8705d4',
 		[intuitionMainnet.id]: '0x33827373a7D1c7C78a01094071C2f6CE74253B9B',
 	},
 	AtomWalletBeacon: {
-		[intuitionTestnet.id]: '0x16deCCF5484bE9FFb5c8a2d800E0fdf27b876012',
+		[intuitionTestnet.id]: '0x4B0aC884843576dBA0B0fda925f202aB8b546E33',
 		[intuitionMainnet.id]: '0xC23cD55CF924b3FE4b97deAA0EAF222a5082A1FF',
 	},
 	AtomWarden: {
-		[intuitionTestnet.id]: '0xf3f875E0d390C9bA8Aa21881E983baDe91866A38',
+		[intuitionTestnet.id]: '0x040B7760EFDEd7e933CFf419224b57DFB9Eb4488',
 		[intuitionMainnet.id]: '0x98C9BCecf318d0D1409Bf81Ea3551b629fAEC165',
 	},
 	EntryPoint: {

@@ -21,7 +21,7 @@ export const intuitionPeripheryDeployments: {
 	// Each FeeProxy routes to its network's canonical MultiVault.
 	FeeProxy: {
 		[INTUITION_MAINNET_CHAIN_ID]: '0x45B65BB9FFC4BC51C9e3a56902d9183dcff51B55',
-		[INTUITION_TESTNET_CHAIN_ID]: '0x847801465DcB17811089107c0051c49E0135F6B8',
+		[INTUITION_TESTNET_CHAIN_ID]: '0xD9BAA732a542F7C964cCa1bF9a246d4a5F1A0d79',
 	},
 };
 
