@@ -4,7 +4,7 @@ import { getFeeProxyAddressFromChainId } from './get-fee-proxy-address-from-chai
 
 describe('getFeeProxyAddressFromChainId', () => {
 	it('resolves the testnet FeeProxy', () => {
-		expect(getFeeProxyAddressFromChainId(13579)).toBe('0x847801465DcB17811089107c0051c49E0135F6B8');
+		expect(getFeeProxyAddressFromChainId(13579)).toBe('0xD9BAA732a542F7C964cCa1bF9a246d4a5F1A0d79');
 	});
 
 	it('resolves the mainnet FeeProxy', () => {
