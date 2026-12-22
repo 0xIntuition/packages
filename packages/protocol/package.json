@@ -98,7 +98,7 @@
 		"test:unit": "vitest run -c vitest.unit.config.ts"
 	},
 	"dependencies": {
-		"@0xintuition/deployments": "^0.1.1"
+		"@0xintuition/deployments": "^0.1.2"
 	},
 	"peerDependencies": {
 		"viem": "^2.0.0"

@@ -101,6 +101,42 @@ const V110_UPDATES = {
 		'13579': '0x3Bd2D1335161f3F2FA9eaA35a537415F7b10156A',
 	},
 } as const;
+// Explicit migration to the canonical testnet set (upgraded in place to v1.1.0); supersedes the testnet entries above.
+const CANONICAL_TESTNET_UPDATES = {
+	BaseEmissionsController: {
+		'84532': '0x82592aF86cb8E7BF1167464c6aAE93B2f4447dC4',
+	},
+	MultiVault: {
+		'13579': '0x2Ece8D4dEdcB9918A398528f3fa4688b1d2CAB91',
+	},
+	TrustBonding: {
+		'13579': '0xFd318c71928a59D49F1FC6D08B925a656688aD4E',
+	},
+	SatelliteEmissionsController: {
+		'13579': '0x21c20007879b560CCd3470C8F6E137B9fDf120F4',
+	},
+	BondingCurveRegistry: {
+		'13579': '0x2AFC4949Dd3664219AA2c20133771658E93892A1',
+	},
+	LinearCurve: {
+		'13579': '0x6df5eecd9B14E31C98A027b8634876E4805F71B0',
+	},
+	OffsetProgressiveCurve: {
+		'13579': '0xE65EcaAF5964aC0d94459A66A59A8B9eBCE42CbB',
+	},
+	AtomWalletFactory: {
+		'13579': '0xa4e96c6dB8Dd3314c64bF9d0E845A4905a8705d4',
+	},
+	AtomWalletBeacon: {
+		'13579': '0x4B0aC884843576dBA0B0fda925f202aB8b546E33',
+	},
+	AtomWarden: {
+		'13579': '0x040B7760EFDEd7e933CFf419224b57DFB9Eb4488',
+	},
+	DynamicFeeFlatPriceCurve: {
+		'13579': '0x9428214CA6545e653CE420e96De9F09b62feFaFe',
+	},
+} as const;
 const CANDIDATE_DEPLOYMENTS = { ...REFERENCE_DEPLOYMENTS };
 const expectedDeployments = Object.fromEntries(
 	[...new Set([...Object.keys(CANDIDATE_DEPLOYMENTS), ...Object.keys(V110_UPDATES)])].map(
@@ -109,6 +145,7 @@ const expectedDeployments = Object.fromEntries(
 			{
 				...(CANDIDATE_DEPLOYMENTS as Record<string, Record<number, Address>>)[name],
 				...(V110_UPDATES as Record<string, Record<number, Address>>)[name],
+				...(CANONICAL_TESTNET_UPDATES as Record<string, Record<number, Address>>)[name],
 			},
 		]
 	)

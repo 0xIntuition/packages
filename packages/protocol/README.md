@@ -237,34 +237,34 @@ const allDeployments = {
   },
   BaseEmissionsController: {
     8453: '0x7745bDEe668501E5eeF7e9605C746f9cDfb60667', // Base
-    84532: '0x6B96fB3867b666A7957fa589866627ea902ec2C6', // Base Sepolia
+    84532: '0x82592aF86cb8E7BF1167464c6aAE93B2f4447dC4', // Base Sepolia
   },
   WrappedTrust: {
     13579: '0xDE80b6EE63f7D809427CA350e30093F436A0fe35', // Testnet
     1155: '0x81cFb09cb44f7184Ad934C09F82000701A4bF672',  // Mainnet
   },
   MultiVault: {
-    13579: '0xF76d6976DeBFbB012ebc53e925BC4AEFCaA7C6c6', // Testnet
+    13579: '0x2Ece8D4dEdcB9918A398528f3fa4688b1d2CAB91', // Testnet
     1155: '0x6E35cF57A41fA15eA0EaE9C33e751b01A784Fe7e',  // Mainnet
   },
   TrustBonding: {
-    13579: '0x9E79446fE4B1683eF1678654554535a9c90B1C3D', // Testnet
+    13579: '0xFd318c71928a59D49F1FC6D08B925a656688aD4E', // Testnet
     1155: '0x635bBD1367B66E7B16a21D6E5A63C812fFC00617',  // Mainnet
   },
   SatelliteEmissionsController: {
-    13579: '0x2f4ef00b05f5AA9976154125Cc46D47CAB75B1b7', // Testnet
+    13579: '0x21c20007879b560CCd3470C8F6E137B9fDf120F4', // Testnet
     1155: '0x73B8819f9b157BE42172E3866fB0Ba0d5fA0A5c6',  // Mainnet
   },
   BondingCurveRegistry: {
-    13579: '0xb3bfd62d259E07d623844fC7bDB7D54F74Ff9052', // Testnet
+    13579: '0x2AFC4949Dd3664219AA2c20133771658E93892A1', // Testnet
     1155: '0xd0E488Fb32130232527eedEB72f8cE2BFC0F9930',  // Mainnet
   },
   LinearCurve: {
-    13579: '0x7499bFa918DBc73Ace4A05D6194a5Cd343AE32Dd', // Testnet
+    13579: '0x6df5eecd9B14E31C98A027b8634876E4805F71B0', // Testnet
     1155: '0xc3eFD5471dc63d74639725f381f9686e3F264366',  // Mainnet
   },
   OffsetProgressiveCurve: {
-    13579: '0x96bb9020ba4D027E42C29eCB3CEcc2471E505E6C', // Testnet
+    13579: '0xE65EcaAF5964aC0d94459A66A59A8B9eBCE42CbB', // Testnet
     1155: '0x23afF95153aa88D28B9B97Ba97629E05D5fD335d',  // Mainnet
   },
 }
@@ -1832,7 +1832,7 @@ const mainnetAddress = getMultiVaultAddressFromChainId(intuitionMainnet.id) // 1
 
 // Get testnet MultiVault address
 const testnetAddress = getMultiVaultAddressFromChainId(intuitionTestnet.id) // 13579
-// Returns: '0xF76d6976DeBFbB012ebc53e925BC4AEFCaA7C6c6'
+// Returns: '0x2Ece8D4dEdcB9918A398528f3fa4688b1d2CAB91'
 ```
 
 #### `getContractAddressFromChainId`
