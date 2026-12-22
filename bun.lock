@@ -143,7 +143,7 @@
       },
       "devDependencies": {
         "@0xintuition/curves": "^0.1.1",
-        "@0xintuition/deployments": "0.1.2-alpha.1",
+        "@0xintuition/deployments": "^0.1.2",
         "typescript": "^5.9.3",
         "vitest": "^4.0.16",
       },
@@ -158,7 +158,7 @@
     },
     "packages/deployments": {
       "name": "@0xintuition/deployments",
-      "version": "0.1.2-alpha.1",
+      "version": "0.1.2",
       "devDependencies": {
         "typescript": "^5.9.3",
         "viem": "^2.31.4",
@@ -230,7 +230,7 @@
       "name": "@0xintuition/periphery",
       "version": "0.1.1",
       "dependencies": {
-        "@0xintuition/deployments": "0.1.2-alpha.1",
+        "@0xintuition/deployments": "^0.1.2",
       },
       "devDependencies": {
         "typescript": "^5.9.3",
@@ -287,7 +287,7 @@
       "name": "@0xintuition/protocol",
       "version": "4.1.0",
       "dependencies": {
-        "@0xintuition/deployments": "0.1.2-alpha.1",
+        "@0xintuition/deployments": "^0.1.2",
       },
       "devDependencies": {
         "typescript": "^5.9.3",
@@ -305,7 +305,7 @@
         "@0xintuition/ids": "^0.1.1",
       },
       "devDependencies": {
-        "@0xintuition/deployments": "0.1.2-alpha.1",
+        "@0xintuition/deployments": "^0.1.2",
         "@0xintuition/protocol": "^4.1.0",
         "@tanstack/react-query": "^5.90.2",
         "@testing-library/react": "^16.3.0",
@@ -319,7 +319,7 @@
         "wagmi": "^2.15.4",
       },
       "peerDependencies": {
-        "@0xintuition/deployments": "0.1.2-alpha.1",
+        "@0xintuition/deployments": "^0.1.2",
         "@0xintuition/protocol": "^4.1.0",
         "@tanstack/react-query": ">=5",
         "react": ">=18",
@@ -340,7 +340,7 @@
       "version": "4.1.0",
       "dependencies": {
         "@0xintuition/curves": "^0.1.1",
-        "@0xintuition/deployments": "0.1.2-alpha.1",
+        "@0xintuition/deployments": "^0.1.2",
         "@0xintuition/ids": "^0.1.1",
         "@0xintuition/periphery": "^0.1.1",
         "@0xintuition/protocol": "^4.1.0",

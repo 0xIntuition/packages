@@ -6,7 +6,7 @@ The registry in `scripts/package-registry.mjs` defines dependency-first build an
 | --- | --- | --- |
 | `@0xintuition/iid-spec` | `0.1.0` | The Intuition ID (IID) specification: a deterministic, canonical identifier for real-world entities, with normative per-scheme rules and machine-readable conformance vectors |
 | `@0xintuition/iid` | `0.1.1` | Intuition Identifier (IID) reference implementation: deterministic entity identifiers, scheme canonicalizers, NORM-1, gen1 derivation, and the declarative identity-ladder engine |
-| `@0xintuition/deployments` | `0.1.2-alpha.1` | Intuition contract ABIs, bytecode, deployment addresses and chain metadata |
+| `@0xintuition/deployments` | `0.1.2` | Intuition contract ABIs, bytecode, deployment addresses and chain metadata |
 | `@0xintuition/curves` | `0.1.1` | Mathematical curve helpers for Intuition bonding curve flows |
 | `@0xintuition/ids` | `0.1.1` | Deterministic content-addressable ID utilities for the Intuition protocol |
 | `@0xintuition/schema-org` | `0.1.1` | Pinned schema.org type and property vocabulary for Intuition data packages |
