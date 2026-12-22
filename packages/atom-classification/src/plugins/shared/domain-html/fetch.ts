@@ -1049,11 +1049,14 @@ async function waitForOperation<TValue>(
 	operation: Promise<TValue>,
 	signal: AbortSignal
 ): Promise<TValue> {
-	throwIfAborted(signal);
-
 	return await new Promise<TValue>((resolve, reject) => {
 		const abort = () => reject(signal.reason ?? new Error('Domain fetch aborted'));
-		signal.addEventListener('abort', abort, { once: true });
+		// The operation has already started. Observe its settlement even if abort wins immediately.
+		if (signal.aborted) {
+			abort();
+		} else {
+			signal.addEventListener('abort', abort, { once: true });
+		}
 		operation.then(
 			(value) => {
 				signal.removeEventListener('abort', abort);

@@ -168,6 +168,20 @@ describe('fetchRemoteBytes policy and outcomes (AC-4)', () => {
 		expect(result.bytes).toBeUndefined();
 	});
 
+	it('observes a rejected transport even when it aborts the caller before returning', async () => {
+		const controller = new AbortController();
+		const result = await fetchRemoteBytes('https://gateway.example/ipfs/x', POLICY, {
+			resolve: publicDns,
+			signal: controller.signal,
+			fetcher: async () => {
+				controller.abort();
+				throw new Error('transport interrupted');
+			},
+		});
+		await Bun.sleep(0);
+		expect(result).toMatchObject({ outcome: 'error', reason: 'aborted' });
+	});
+
 	it('returns aborted without a request when the signal is already aborted', async () => {
 		const { requests, fetcher } = recordingFetcher(() => new Response('x'));
 		const controller = new AbortController();

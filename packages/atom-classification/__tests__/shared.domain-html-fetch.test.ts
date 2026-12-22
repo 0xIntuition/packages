@@ -1231,6 +1231,26 @@ console.log(JSON.stringify({ body, mismatchCode }));
 		expect(cancelCallCount).toBe(1);
 	});
 
+	it('observes a rejected transport even when it aborts the caller before returning', async () => {
+		const controller = new AbortController();
+		const result = await fetchHtmlDocumentResult(
+			async () => {
+				controller.abort();
+				throw new Error('transport interrupted');
+			},
+			{
+				url: 'https://example.com/aborted',
+				resolveHostname: resolvePublicTestHostname,
+				signal: controller.signal,
+			}
+		);
+		await Bun.sleep(0);
+		expect(result).toEqual({
+			ok: false,
+			failure: { kind: 'adapter_error', reason: 'adapter_error' },
+		});
+	});
+
 	it('bounds a transport that ignores the abort signal', async () => {
 		const timeoutMarker = Symbol('test timeout');
 		const result = await Promise.race([

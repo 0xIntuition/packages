@@ -98,14 +98,16 @@ async function cancelReader(
 }
 
 async function waitForOperation<T>(operation: Promise<T>, signal: AbortSignal): Promise<T> {
-	if (signal.aborted) {
-		throw signal.reason instanceof Error ? signal.reason : new Error('Operation aborted');
-	}
 	return await new Promise<T>((resolve, reject) => {
 		const onAbort = () => {
 			reject(signal.reason instanceof Error ? signal.reason : new Error('Operation aborted'));
 		};
-		signal.addEventListener('abort', onAbort, { once: true });
+		// The operation has already started. Observe its settlement even if abort wins immediately.
+		if (signal.aborted) {
+			onAbort();
+		} else {
+			signal.addEventListener('abort', onAbort, { once: true });
+		}
 		operation.then(
 			(value) => {
 				signal.removeEventListener('abort', onAbort);

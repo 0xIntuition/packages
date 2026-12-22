@@ -184,14 +184,18 @@ async function waitForAdmission(promise: Promise<void>, signal: AbortSignal | un
 		await promise;
 		return;
 	}
-	throwIfAborted(signal);
 	await new Promise<void>((resolve, reject) => {
 		const onAbort = () => {
 			cleanup();
 			reject(signal.reason ?? new Error('Letterboxd admission aborted'));
 		};
 		const cleanup = () => signal.removeEventListener('abort', onAbort);
-		signal.addEventListener('abort', onAbort, { once: true });
+		// The operation has already started. Observe its settlement even if abort wins immediately.
+		if (signal.aborted) {
+			onAbort();
+		} else {
+			signal.addEventListener('abort', onAbort, { once: true });
+		}
 		promise.then(
 			() => {
 				cleanup();

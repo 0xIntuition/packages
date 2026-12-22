@@ -935,10 +935,14 @@ export async function fetchWithPinnedNodeTransport(
 }
 
 async function waitForOperation<T>(operation: Promise<T>, signal: AbortSignal): Promise<T> {
-	if (signal.aborted) throw signal.reason;
 	return await new Promise<T>((resolve, reject) => {
 		const abort = () => reject(signal.reason);
-		signal.addEventListener('abort', abort, { once: true });
+		// The operation has already started. Observe its settlement even if abort wins immediately.
+		if (signal.aborted) {
+			abort();
+		} else {
+			signal.addEventListener('abort', abort, { once: true });
+		}
 		operation.then(
 			(value) => {
 				signal.removeEventListener('abort', abort);
