@@ -1,19 +1,29 @@
 {
-	"description": "Prerelease 0.1.2-alpha.0 of the atom packages on the alpha dist-tag: caller-supplied IPFS resolver, raw byte fetching and CID decoding in atom-parser; the legacy-vocabulary plugin in atom-classification; atom-runtime moves its exact pins. latest stays on 0.1.1. Validate the release using docs/release.md.",
+	"description": "Fix cancellation of in-flight reads, cleanup and transport operations. Publish pipeline-runtime and atom-enrichment at 0.1.2-alpha.0 and atom-parser, atom-classification and atom-runtime at 0.1.2-alpha.1 with exact prerelease pins. Use the alpha tag and leave latest on 0.1.1. Validate the release using docs/release.md.",
 	"packages": [
 		{
+			"directory": "pipeline-runtime",
+			"version": "0.1.2-alpha.0",
+			"tag": "alpha"
+		},
+		{
 			"directory": "atom-parser",
+			"version": "0.1.2-alpha.1",
+			"tag": "alpha"
+		},
+		{
+			"directory": "atom-enrichment",
 			"version": "0.1.2-alpha.0",
 			"tag": "alpha"
 		},
 		{
 			"directory": "atom-classification",
-			"version": "0.1.2-alpha.0",
+			"version": "0.1.2-alpha.1",
 			"tag": "alpha"
 		},
 		{
 			"directory": "atom-runtime",
-			"version": "0.1.2-alpha.0",
+			"version": "0.1.2-alpha.1",
 			"tag": "alpha"
 		}
 	]
