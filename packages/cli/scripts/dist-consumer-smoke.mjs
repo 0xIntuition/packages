@@ -51,7 +51,7 @@ const baseSepoliaEnvelope = createAgentActionEnvelope({
 
 const intuitionTestnetDepositPlan = await buildMultiVaultDepositPlan({
 	chainId: 13579,
-	multiVaultAddress: '0xF76d6976DeBFbB012ebc53e925BC4AEFCaA7C6c6',
+	multiVaultAddress: '0x2Ece8D4dEdcB9918A398528f3fa4688b1d2CAB91',
 	receiver: '0x1111111111111111111111111111111111111111',
 	termId: `0x${'12'.repeat(32)}`,
 	curveId: 1n,

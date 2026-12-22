@@ -37,10 +37,10 @@ describe('getContractAddressFromChainId', () => {
 		);
 
 		expect(getContractAddressFromChainId('AtomWalletFactory', intuitionTestnet.id)).toBe(
-			'0x900cff1007055c850FB48695a3CB121290d6f17b'
+			'0xa4e96c6dB8Dd3314c64bF9d0E845A4905a8705d4'
 		);
 		expect(getContractAddressFromChainId('AtomWalletBeacon', intuitionTestnet.id)).toBe(
-			'0x16deCCF5484bE9FFb5c8a2d800E0fdf27b876012'
+			'0x4B0aC884843576dBA0B0fda925f202aB8b546E33'
 		);
 		expect(getContractAddressFromChainId('EntryPoint', intuitionTestnet.id)).toBe(
 			'0x4337084D9E255Ff0702461CF8895CE9E3b5Ff108'
