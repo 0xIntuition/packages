@@ -1,20 +1,10 @@
 {
-	"description": "Prerelease 0.1.2-alpha.0 of the atom packages on the alpha dist-tag: caller-supplied IPFS resolver, raw byte fetching and CID decoding in atom-parser; the legacy-vocabulary plugin in atom-classification; atom-runtime moves its exact pins. latest stays on 0.1.1. Validate the release using docs/release.md.",
+	"description": "Patch @0xintuition/deployments to 0.1.2 on latest for the canonical v1.1.0 Intuition testnet contract addresses, including FeeProxy, and the Base Sepolia BaseEmissionsController (#59). Mainnet addresses are unchanged. Validate the release using docs/release.md.",
 	"packages": [
 		{
-			"directory": "atom-parser",
-			"version": "0.1.2-alpha.0",
-			"tag": "alpha"
-		},
-		{
-			"directory": "atom-classification",
-			"version": "0.1.2-alpha.0",
-			"tag": "alpha"
-		},
-		{
-			"directory": "atom-runtime",
-			"version": "0.1.2-alpha.0",
-			"tag": "alpha"
+			"directory": "deployments",
+			"version": "0.1.2",
+			"tag": "latest"
 		}
 	]
 }
