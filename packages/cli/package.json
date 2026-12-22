@@ -100,7 +100,7 @@
 	},
 	"devDependencies": {
 		"@0xintuition/curves": "^0.1.1",
-		"@0xintuition/deployments": "^0.1.2",
+		"@0xintuition/deployments": "0.1.2-alpha.1",
 		"typescript": "^5.9.3",
 		"vitest": "^4.0.16"
 	},

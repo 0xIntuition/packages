@@ -1,10 +1,10 @@
 {
-	"description": "Patch @0xintuition/deployments to 0.1.2 on latest for the canonical v1.1.0 Intuition testnet contract addresses, including FeeProxy, and the Base Sepolia BaseEmissionsController (#59). Mainnet addresses are unchanged. Validate the release using docs/release.md.",
+	"description": "Prerelease @0xintuition/deployments 0.1.2-alpha.1 on alpha for the canonical v1.1.0 Intuition testnet addresses and the Base Sepolia BaseEmissionsController (#59). Mainnet addresses are unchanged. Keep latest at 0.1.1. Validate the release using docs/release.md.",
 	"packages": [
 		{
 			"directory": "deployments",
-			"version": "0.1.2",
-			"tag": "latest"
+			"version": "0.1.2-alpha.1",
+			"tag": "alpha"
 		}
 	]
 }
