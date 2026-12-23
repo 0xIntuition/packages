@@ -1,6 +1,6 @@
 {
 	"name": "@0xintuition/pipeline-runtime",
-	"version": "0.1.1",
+	"version": "0.1.2-alpha.0",
 	"description": "Effect-free Promise utilities, cancellation, provider observation, and provider host policies",
 	"private": false,
 	"license": "MIT",
@@ -412,7 +412,7 @@
 	"homepage": "https://github.com/0xIntuition/packages/tree/main/packages/pipeline-runtime#readme",
 	"publishConfig": {
 		"access": "public",
-		"tag": "latest"
+		"tag": "alpha"
 	},
 	"scripts": {
 		"build": "node ../../scripts/build-package.mjs",
