@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'bun:test';
+import { afterAll, beforeAll, describe, expect, it, mock } from 'bun:test';
 import {
 	type ClassificationRegistry,
 	createDefaultClassificationRegistry,
@@ -97,6 +97,15 @@ function createNoNameNoUrlInput() {
 const resolvePublicTestHostname = async () => [{ address: '93.184.216.34', family: 4 as const }];
 
 describe('v1 provider plugins conformance', () => {
+	// Root conformance skips the package preload. Bun rewrites live module bindings, so
+	// snapshot their values before stubbing lookup, including any preloaded resolver.
+	let previousDns: typeof import('node:dns/promises');
+	beforeAll(async () => {
+		previousDns = { ...(await import('node:dns/promises')) };
+		mock.module('node:dns/promises', () => ({ ...previousDns, lookup: resolvePublicTestHostname }));
+	});
+	afterAll(() => mock.module('node:dns/promises', () => previousDns));
+
 	describe('opengraph', () => {
 		it('never treats a TMDB URL as a fetchable source', async () => {
 			const requestedUrls: string[] = [];
